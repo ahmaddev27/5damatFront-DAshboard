@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - SocialBoost</title>
+    <meta name="description" content="تسجيل الدخول أو إنشاء حساب جديد في SocialBoost">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex items-center justify-center px-4">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Auth Container -->
+    <div class="w-full max-w-md">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <div class="text-4xl font-bold gradient-text font-orbitron mb-2">SocialBoost</div>
+            <p class="text-gray-300">تعزيز حضورك الرقمي</p>
+        </div>
+
+        <!-- Auth Card -->
+        <div class="glass-card p-8">
+            <!-- Tabs -->
+            <div class="flex mb-8 bg-glass-bg rounded-lg p-1">
+                <button class="tab-btn flex-1 py-3 px-4 rounded-md text-center font-medium transition-colors active" data-tab="login">
+                    تسجيل الدخول
+                </button>
+                <button class="tab-btn flex-1 py-3 px-4 rounded-md text-center font-medium transition-colors" data-tab="register">
+                    إنشاء حساب
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="login-form" class="tab-content">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">البريد الإلكتروني</label>
+                        <input type="email" required class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary" placeholder="your@email.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">كلمة المرور</label>
+                        <input type="password" required class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary" placeholder="كلمة المرور">
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="ml-2">
+                            <span class="text-sm">تذكرني</span>
+                        </label>
+                        <a href="#" class="text-sm text-secondary hover:underline">نسيت كلمة المرور؟</a>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary py-3 text-lg">
+                        <i class="fas fa-sign-in-alt ml-2"></i>
+                        تسجيل الدخول
+                    </button>
+                </form>
+
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-glass-border"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-background text-gray-400">أو</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <button class="flex items-center justify-center px-4 py-3 border border-glass-border rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fab fa-google text-red-500 ml-2"></i>
+                            Google
+                        </button>
+                        <button class="flex items-center justify-center px-4 py-3 border border-glass-border rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fab fa-twitter text-blue-400 ml-2"></i>
+                            Twitter
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Form -->
+            <div id="register-form" class="tab-content hidden">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">البريد الإلكتروني</label>
+                        <input type="email" required class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary" placeholder="your@email.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">كلمة المرور</label>
+                        <input type="password" required class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary" placeholder="كلمة مرور قوية">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">تأكيد كلمة المرور</label>
+                        <input type="password" required class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary" placeholder="أعد كتابة كلمة المرور">
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" required class="ml-2">
+                        <span class="text-sm">أوافق على <a href="#" class="text-secondary hover:underline">الشروط والأحكام</a></span>
+                    </div>
+
+                    <button type="submit" class="w-full btn-primary py-3 text-lg">
+                        <i class="fas fa-user-plus ml-2"></i>
+                        إنشاء الحساب
+                    </button>
+                </form>
+
+                <div class="mt-6">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-glass-border"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-background text-gray-400">أو</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 grid grid-cols-2 gap-3">
+                        <button class="flex items-center justify-center px-4 py-3 border border-glass-border rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fab fa-google text-red-500 ml-2"></i>
+                            Google
+                        </button>
+                        <button class="flex items-center justify-center px-4 py-3 border border-glass-border rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fab fa-twitter text-blue-400 ml-2"></i>
+                            Twitter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Links -->
+        <div class="text-center mt-8">
+            <p class="text-gray-400 text-sm">
+                لديك حساب بالفعل؟ <a href="#" class="text-secondary hover:underline tab-link" data-tab="login">تسجيل الدخول</a>
+            </p>
+            <p class="text-gray-400 text-sm mt-2">
+                ليس لديك حساب؟ <a href="#" class="text-secondary hover:underline tab-link" data-tab="register">إنشاء حساب</a>
+            </p>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="text-center mt-4">
+            <a href="index.html" class="text-gray-400 hover:text-secondary transition-colors">
+                <i class="fas fa-arrow-right ml-2"></i>
+                العودة للرئيسية
+            </a>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

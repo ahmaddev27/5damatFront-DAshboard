@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الطلب #SB-2024-002 - SocialBoost</title>
+    <meta name="description" content="تفاصيل طلب مشاهدات تيك توك - تتبع حالة الطلب والتقدم">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">SocialBoost</div>
+            </div>
+
+            <!-- User Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ.م
+                    </div>
+                    <div>
+                        <h4 class="font-bold">أحمد محمد</h4>
+                        <p class="text-sm text-gray-300">ahmed@example.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold gradient-text mb-1">$25.50</div>
+                    <p class="text-sm text-gray-300">الرصيد الحالي</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="orders.html" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-list ml-4"></i>
+                            الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="funds.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-wallet ml-4"></i>
+                            إضافة رصيد
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cog ml-4"></i>
+                            الإعدادات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-headset ml-4"></i>
+                            الدعم الفني
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-80 min-h-screen">
+        <div class="p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <nav class="flex mb-4" aria-label="Breadcrumb">
+                    <ol class="inline-flex items-center space-x-1 space-x-reverse md:space-x-3">
+                        <li class="inline-flex items-center">
+                            <a href="dashboard.html" class="text-gray-300 hover:text-secondary">الرئيسية</a>
+                        </li>
+                        <li>
+                            <div class="flex items-center">
+                                <i class="fas fa-chevron-left text-gray-400 mx-2"></i>
+                                <a href="orders.html" class="text-gray-300 hover:text-secondary">الطلبات</a>
+                            </div>
+                        </li>
+                        <li aria-current="page">
+                            <div class="flex items-center">
+                                <i class="fas fa-chevron-left text-gray-400 mx-2"></i>
+                                <span class="text-secondary">#SB-2024-002</span>
+                            </div>
+                        </li>
+                    </ol>
+                </nav>
+                <h1 class="text-3xl font-bold mb-2">تفاصيل الطلب #SB-2024-002</h1>
+                <p class="text-gray-300">مشاهدات تيك توك - تتبع حالة طلبك</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Order Info -->
+                <div class="lg:col-span-2">
+                    <div class="glass-card p-8 mb-8">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center">
+                                <i class="fab fa-tiktok text-4xl text-secondary ml-4"></i>
+                                <div>
+                                    <h2 class="text-2xl font-bold">مشاهدات تيك توك</h2>
+                                    <p class="text-gray-300">فيديو تيك توك</p>
+                                </div>
+                            </div>
+                            <span class="status-badge status-processing">قيد التنفيذ</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <h3 class="text-lg font-bold mb-4">معلومات الطلب</h3>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">رقم الطلب:</span>
+                                        <span class="font-medium">#SB-2024-002</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">تاريخ الطلب:</span>
+                                        <span class="font-medium">2024-01-14 14:30</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">الرابط:</span>
+                                        <span class="font-medium text-secondary">@user123</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">الكمية المطلوبة:</span>
+                                        <span class="font-medium">500 مشاهدة</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">السعر:</span>
+                                        <span class="font-medium">$1.99</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">طريقة الدفع:</span>
+                                        <span class="font-medium">رصيد المحفظة</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-lg font-bold mb-4">حالة التنفيذ</h3>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">الكمية المكتملة:</span>
+                                        <span class="font-medium text-success">325 مشاهدة</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">الكمية المتبقية:</span>
+                                        <span class="font-medium">175 مشاهدة</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">نسبة الإنجاز:</span>
+                                        <span class="font-medium text-secondary">65%</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">الوقت المتبقي:</span>
+                                        <span class="font-medium">~8 ساعات</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-gray-300">تاريخ الانتهاء المتوقع:</span>
+                                        <span class="font-medium">2024-01-15 10:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div>
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 class="text-lg font-bold">شريط التقدم</h3>
+                                <span class="text-2xl font-bold gradient-text">65%</span>
+                            </div>
+                            <div class="progress-bar mb-2">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <p class="text-sm text-gray-400">325 من 500 مشاهدة مكتملة</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="glass-card p-8">
+                        <h3 class="text-xl font-bold mb-6">الجدول الزمني</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-4 h-4 bg-success rounded-full ml-4 mt-1"></div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="font-bold">تم استلام الطلب</h4>
+                                        <span class="text-sm text-gray-400">2024-01-14 14:30</span>
+                                    </div>
+                                    <p class="text-gray-300 text-sm">تم استلام طلبك وبدء معالجته في قائمة الانتظار</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-4 h-4 bg-success rounded-full ml-4 mt-1"></div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="font-bold">بدء التنفيذ</h4>
+                                        <span class="text-sm text-gray-400">2024-01-14 16:45</span>
+                                    </div>
+                                    <p class="text-gray-300 text-sm">بدأ فريقنا في تنفيذ طلبك على تيك توك</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-4 h-4 bg-warning rounded-full ml-4 mt-1"></div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="font-bold">جاري التنفيذ</h4>
+                                        <span class="text-sm text-gray-400">الآن</span>
+                                    </div>
+                                    <p class="text-gray-300 text-sm">تم إنجاز 65% من الطلب - 325 مشاهدة مكتملة</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start">
+                                <div class="w-4 h-4 bg-glass-border rounded-full ml-4 mt-1"></div>
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h4 class="font-bold text-gray-400">الانتهاء المتوقع</h4>
+                                        <span class="text-sm text-gray-400">2024-01-15 10:00</span>
+                                    </div>
+                                    <p class="text-gray-300 text-sm">من المتوقع الانتهاء من الطلب بالكامل</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar Actions -->
+                <div class="lg:col-span-1">
+                    <!-- Actions -->
+                    <div class="glass-card p-6 mb-8">
+                        <h3 class="text-xl font-bold mb-6">الإجراءات</h3>
+                        <div class="space-y-4">
+                            <button class="w-full btn-primary flex items-center justify-center py-3">
+                                <i class="fas fa-redo ml-2"></i>
+                                إعادة الطلب
+                            </button>
+                            <button class="w-full btn-ghost flex items-center justify-center py-3">
+                                <i class="fas fa-download ml-2"></i>
+                                تحميل الفاتورة
+                            </button>
+                            <button class="w-full btn-ghost flex items-center justify-center py-3">
+                                <i class="fas fa-share ml-2"></i>
+                                مشاركة الطلب
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Issue -->
+                    <div class="glass-card p-6 mb-8">
+                        <h3 class="text-xl font-bold mb-4">الإبلاغ عن مشكلة</h3>
+                        <p class="text-gray-300 text-sm mb-4">إذا واجهت أي مشاكل مع هذا الطلب، يرجى الإبلاغ عنها لفريق الدعم</p>
+                        <button class="w-full btn-danger flex items-center justify-center py-3">
+                            <i class="fas fa-exclamation-triangle ml-2"></i>
+                            الإبلاغ عن مشكلة
+                        </button>
+                    </div>
+
+                    <!-- Support -->
+                    <div class="glass-card p-6">
+                        <h3 class="text-xl font-bold mb-4">الدعم الفني</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-secondary ml-3"></i>
+                                <div>
+                                    <p class="text-sm font-medium">البريد الإلكتروني</p>
+                                    <p class="text-xs text-gray-400">support@socialboost.com</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fab fa-telegram text-secondary ml-3"></i>
+                                <div>
+                                    <p class="text-sm font-medium">تليغرام</p>
+                                    <p class="text-xs text-gray-400">@SocialBoostSupport</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-secondary ml-3"></i>
+                                <div>
+                                    <p class="text-sm font-medium">وقت الرد</p>
+                                    <p class="text-xs text-gray-400">أقل من 24 ساعة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

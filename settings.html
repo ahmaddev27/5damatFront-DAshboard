@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - SocialBoost</title>
+    <meta name="description" content="إدارة إعدادات حسابك في SocialBoost">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">SocialBoost</div>
+            </div>
+
+            <!-- User Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ.م
+                    </div>
+                    <div>
+                        <h4 class="font-bold">أحمد محمد</h4>
+                        <p class="text-sm text-gray-300">ahmed@example.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold gradient-text mb-1">$25.50</div>
+                    <p class="text-sm text-gray-300">الرصيد الحالي</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="orders.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-list ml-4"></i>
+                            الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="funds.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-wallet ml-4"></i>
+                            إضافة رصيد
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-cog ml-4"></i>
+                            الإعدادات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="support.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-headset ml-4"></i>
+                            الدعم الفني
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-80 min-h-screen">
+        <div class="p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">الإعدادات</h1>
+                <p class="text-gray-300">إدارة حسابك وتفضيلاتك</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Profile Settings -->
+                <div class="glass-card p-8">
+                    <h2 class="text-2xl font-bold mb-6">معلومات الحساب</h2>
+
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الاسم الأول</label>
+                                <input type="text" value="أحمد" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الاسم الأخير</label>
+                                <input type="text" value="محمد" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">البريد الإلكتروني</label>
+                            <input type="email" value="ahmed@example.com" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">رقم الهاتف</label>
+                            <input type="tel" placeholder="+966 50 123 4567" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">البلد</label>
+                            <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                <option value="sa" selected>المملكة العربية السعودية</option>
+                                <option value="ae">الإمارات العربية المتحدة</option>
+                                <option value="eg">مصر</option>
+                                <option value="jo">الأردن</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ التغييرات
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="glass-card p-8">
+                    <h2 class="text-2xl font-bold mb-6">الأمان</h2>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-lg font-bold mb-4">تغيير كلمة المرور</h3>
+                            <form class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">كلمة المرور الحالية</label>
+                                    <input type="password" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">كلمة المرور الجديدة</label>
+                                    <input type="password" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">تأكيد كلمة المرور الجديدة</label>
+                                    <input type="password" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                </div>
+                                <button type="submit" class="btn-primary w-full py-3">
+                                    <i class="fas fa-key ml-2"></i>
+                                    تغيير كلمة المرور
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="border-t border-glass-border pt-6">
+                            <h3 class="text-lg font-bold mb-4">المصادقة الثنائية</h3>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium">تفعيل المصادقة الثنائية</p>
+                                    <p class="text-sm text-gray-300">زيادة أمان حسابك</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer">
+                                    <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="glass-card p-8">
+                    <h2 class="text-2xl font-bold mb-6">الإشعارات</h2>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-medium">إشعارات الطلبات</p>
+                                <p class="text-sm text-gray-300">تلقي إشعارات عند تغيير حالة الطلب</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-medium">إشعارات الرصيد</p>
+                                <p class="text-sm text-gray-300">تلقي إشعارات عند شحن الرصيد</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-medium">إشعارات التسويقية</p>
+                                <p class="text-sm text-gray-300">تلقي عروض وخصومات خاصة</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="font-medium">إشعارات البريد الإلكتروني</p>
+                                <p class="text-sm text-gray-300">تلقي الإشعارات عبر البريد الإلكتروني</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Account Actions -->
+                <div class="glass-card p-8">
+                    <h2 class="text-2xl font-bold mb-6">إجراءات الحساب</h2>
+
+                    <div class="space-y-4">
+                        <button class="w-full btn-ghost flex items-center justify-center py-3">
+                            <i class="fas fa-download ml-2"></i>
+                            تصدير بياناتي
+                        </button>
+
+                        <button class="w-full btn-ghost flex items-center justify-center py-3">
+                            <i class="fas fa-user-slash ml-2"></i>
+                            إلغاء تفعيل الحساب
+                        </button>
+
+                        <div class="border-t border-glass-border pt-4">
+                            <button class="w-full btn-danger flex items-center justify-center py-3">
+                                <i class="fas fa-trash ml-2"></i>
+                                حذف الحساب نهائياً
+                            </button>
+                            <p class="text-sm text-gray-400 mt-2 text-center">هذا الإجراء لا يمكن التراجع عنه</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

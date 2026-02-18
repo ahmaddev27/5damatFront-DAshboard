@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تذاكر الدعم - SocialBoost Admin</title>
+    <meta name="description" content="إدارة تذاكر الدعم والمساعدة">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Admin Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">Admin Panel</div>
+            </div>
+
+            <!-- Admin Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ
+                    </div>
+                    <div>
+                        <h4 class="font-bold">المدير العام</h4>
+                        <p class="text-sm text-gray-300">admin@socialboost.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-sm text-gray-300">آخر دخول: اليوم 10:30 ص</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="admin.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            لوحة المعلومات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-users.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-users ml-4"></i>
+                            إدارة المستخدمين
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-orders.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-shopping-cart ml-4"></i>
+                            إدارة الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-services.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cogs ml-4"></i>
+                            إدارة الخدمات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-finance.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-chart-line ml-4"></i>
+                            التقارير المالية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-support.html" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-headset ml-4"></i>
+                            تذاكر الدعم
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-settings.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cog ml-4"></i>
+                            إعدادات النظام
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-80 min-h-screen">
+        <div class="p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">تذاكر الدعم</h1>
+                <p class="text-gray-300">إدارة طلبات الدعم والمساعدة</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-ticket-alt text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">156</h3>
+                    <p class="text-gray-300">إجمالي التذاكر</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-clock text-2xl text-warning"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">23</h3>
+                    <p class="text-gray-300">تذاكر مفتوحة</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-check-circle text-2xl text-success"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">127</h3>
+                    <p class="text-gray-300">تذاكر مغلقة</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-exclamation-triangle text-2xl text-error"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">6</h3>
+                    <p class="text-gray-300">تذاكر طارئة</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="glass-card p-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">البحث</label>
+                        <input type="text" placeholder="رقم التذكرة أو اسم المستخدم..." class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">الحالة</label>
+                        <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            <option value="all">جميع الحالات</option>
+                            <option value="open">مفتوحة</option>
+                            <option value="pending">معلقة</option>
+                            <option value="closed">مغلقة</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">الأولوية</label>
+                        <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            <option value="all">جميع الأولويات</option>
+                            <option value="low">منخفضة</option>
+                            <option value="normal">عادية</option>
+                            <option value="high">عالية</option>
+                            <option value="urgent">طارئة</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-end">
+                        <button class="btn-primary w-full py-3">
+                            <i class="fas fa-search ml-2"></i>
+                            بحث
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Support Tickets Table -->
+            <div class="glass-card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم التذكرة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الموضوع</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الأولوية</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">آخر تحديث</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SUP-2024-001</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-xs ml-3">
+                                            أ
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">أحمد محمد</p>
+                                            <p class="text-xs text-gray-400">ahmed@example.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">مشكلة في طلب المتابعين</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-error">طارئة</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-pending">معلقة</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm">منذ 2 ساعات</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" title="عرض">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-warning text-xs px-3 py-1" title="رد">
+                                            <i class="fas fa-reply"></i>
+                                        </button>
+                                        <button class="btn-success text-xs px-3 py-1" title="إغلاق">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SUP-2024-002</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center text-white font-bold text-xs ml-3">
+                                            ف
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">فاطمة سالم</p>
+                                            <p class="text-xs text-gray-400">fatima@example.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">استفسار عن الأسعار</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-completed">عادية</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-completed">مغلقة</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm">منذ يوم واحد</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" title="عرض">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-warning text-xs px-3 py-1" title="إعادة فتح">
+                                            <i class="fas fa-undo"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SUP-2024-003</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-white font-bold text-xs ml-3">
+                                            م
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">محمد علي</p>
+                                            <p class="text-xs text-gray-400">mohamed@example.com</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">طلب استرداد أموال</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-warning">عالية</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-processing">قيد المراجعة</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm">منذ 4 ساعات</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" title="عرض">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-warning text-xs px-3 py-1" title="رد">
+                                            <i class="fas fa-reply"></i>
+                                        </button>
+                                        <button class="btn-danger text-xs px-3 py-1" title="رفض">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="glass-card p-6 mt-8">
+                <h3 class="text-lg font-bold mb-4">إجراءات سريعة</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <button class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                        <i class="fas fa-plus text-2xl text-primary mb-2"></i>
+                        <p class="font-bold text-sm">تذكرة جديدة</p>
+                    </button>
+                    <button class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                        <i class="fas fa-envelope text-2xl text-secondary mb-2"></i>
+                        <p class="font-bold text-sm">إرسال إشعار</p>
+                    </button>
+                    <button class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                        <i class="fas fa-chart-bar text-2xl text-accent mb-2"></i>
+                        <p class="font-bold text-sm">تقرير الدعم</p>
+                    </button>
+                    <button class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                        <i class="fas fa-cog text-2xl text-success mb-2"></i>
+                        <p class="font-bold text-sm">إعدادات الدعم</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Ticket Modal -->
+    <div id="support-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="glass-card w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <!-- Modal Header -->
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 id="support-modal-title" class="text-2xl font-bold">إدارة التذكرة</h2>
+                        <button id="close-support-modal" class="btn-ghost p-2">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Support Ticket Form -->
+                    <form id="support-form" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رقم التذكرة</label>
+                                <input type="text" id="ticket-id" name="ticketId" readonly
+                                       class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الحالة</label>
+                                <select id="ticket-status" name="status"
+                                        class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                    <option value="open">مفتوحة</option>
+                                    <option value="pending">معلقة</option>
+                                    <option value="closed">مغلقة</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الأولوية</label>
+                                <select id="ticket-priority" name="priority"
+                                        class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                    <option value="low">منخفضة</option>
+                                    <option value="normal">عادية</option>
+                                    <option value="high">عالية</option>
+                                    <option value="urgent">طارئة</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">المسؤول</label>
+                                <select id="ticket-assigned" name="assigned"
+                                        class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                    <option value="auto">تلقائي</option>
+                                    <option value="admin1">أحمد محمد</option>
+                                    <option value="admin2">فاطمة سالم</option>
+                                    <option value="admin3">محمد علي</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">الرد</label>
+                            <textarea id="ticket-response" name="response" rows="6" placeholder="اكتب ردك هنا..."
+                                      class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary resize-none"></textarea>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="send-email" name="sendEmail" checked class="ml-3">
+                            <label for="send-email" class="text-sm">إرسال إشعار بالبريد الإلكتروني</label>
+                        </div>
+
+                        <!-- Modal Actions -->
+                        <div class="flex justify-end space-x-4 space-x-reverse pt-6 border-t border-glass-border">
+                            <button type="button" id="cancel-support-btn" class="btn-ghost px-6 py-3">
+                                إلغاء
+                            </button>
+                            <button type="button" id="save-draft-btn" class="btn-secondary px-6 py-3">
+                                <i class="fas fa-save ml-2"></i>
+                                حفظ كمسودة
+                            </button>
+                            <button type="submit" class="btn-primary px-6 py-3">
+                                <i class="fas fa-paper-plane ml-2"></i>
+                                إرسال الرد
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Support Modal functionality
+        const supportModal = document.getElementById('support-modal');
+        const supportModalTitle = document.getElementById('support-modal-title');
+        const supportForm = document.getElementById('support-form');
+        const closeSupportModal = document.getElementById('close-support-modal');
+        const cancelSupportBtn = document.getElementById('cancel-support-btn');
+        const saveDraftBtn = document.getElementById('save-draft-btn');
+
+        // Open modal for support tickets
+        document.querySelectorAll('button[title="عرض"], button[title="رد"], button[title="إعادة فتح"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = btn.title;
+                if (action === 'عرض') {
+                    supportModalTitle.textContent = 'عرض التذكرة';
+                    document.getElementById('ticket-response').style.display = 'none';
+                    document.querySelector('label[for="ticket-response"]').style.display = 'none';
+                } else if (action === 'رد') {
+                    supportModalTitle.textContent = 'الرد على التذكرة';
+                    document.getElementById('ticket-response').style.display = 'block';
+                    document.querySelector('label[for="ticket-response"]').style.display = 'block';
+                } else if (action === 'إعادة فتح') {
+                    supportModalTitle.textContent = 'إعادة فتح التذكرة';
+                    document.getElementById('ticket-response').style.display = 'block';
+                    document.querySelector('label[for="ticket-response"]').style.display = 'block';
+                }
+                supportForm.reset();
+                supportModal.classList.remove('hidden');
+            });
+        });
+
+        // Close modal functions
+        function closeSupportModalFunc() {
+            supportModal.classList.add('hidden');
+            supportForm.reset();
+        }
+
+        closeSupportModal.addEventListener('click', closeSupportModalFunc);
+        cancelSupportBtn.addEventListener('click', closeSupportModalFunc);
+
+        // Close modal when clicking outside
+        supportModal.addEventListener('click', function(e) {
+            if (e.target === supportModal) {
+                closeSupportModalFunc();
+            }
+        });
+
+        // Save draft button
+        saveDraftBtn.addEventListener('click', function() {
+            alert('تم حفظ الرد كمسودة');
+        });
+
+        // Form submission
+        supportForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Here you would handle ticket response
+            // For demo purposes, we'll just show a success message
+            alert('تم إرسال الرد بنجاح!');
+            closeSupportModalFunc();
+        });
+    </script>
+</body>
+</html>

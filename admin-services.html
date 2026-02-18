@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الخدمات - SocialBoost Admin</title>
+    <meta name="description" content="إدارة خدمات المنصة وتعديل الأسعار">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Admin Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">Admin Panel</div>
+            </div>
+
+            <!-- Admin Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ
+                    </div>
+                    <div>
+                        <h4 class="font-bold">المدير العام</h4>
+                        <p class="text-sm text-gray-300">admin@socialboost.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-sm text-gray-300">آخر دخول: اليوم 10:30 ص</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="admin.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            لوحة المعلومات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-users.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-users ml-4"></i>
+                            إدارة المستخدمين
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-orders.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-shopping-cart ml-4"></i>
+                            إدارة الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-services.html" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-cogs ml-4"></i>
+                            إدارة الخدمات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-finance.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-chart-line ml-4"></i>
+                            التقارير المالية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-support.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-headset ml-4"></i>
+                            تذاكر الدعم
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-settings.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cog ml-4"></i>
+                            إعدادات النظام
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-80 min-h-screen">
+        <div class="p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الخدمات</h1>
+                <p class="text-gray-300">إدارة خدمات المنصة وتعديل الأسعار والإعدادات</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-cogs text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">120</h3>
+                    <p class="text-gray-300">إجمالي الخدمات</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-check-circle text-2xl text-success"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">118</h3>
+                    <p class="text-gray-300">خدمات نشطة</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-pause-circle text-2xl text-warning"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">2</h3>
+                    <p class="text-gray-300">خدمات معطلة</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-star text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">15</h3>
+                    <p class="text-gray-300">خدمات مميزة</p>
+                </div>
+            </div>
+
+            <!-- Filters and Actions -->
+            <div class="glass-card p-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">البحث</label>
+                        <input type="text" placeholder="اسم الخدمة..." class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">المنصة</label>
+                        <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            <option value="all">جميع المنصات</option>
+                            <option value="instagram">إنستغرام</option>
+                            <option value="tiktok">تيك توك</option>
+                            <option value="youtube">يوتيوب</option>
+                            <option value="twitter">تويتر</option>
+                            <option value="facebook">فيسبوك</option>
+                            <option value="snapchat">سناب شات</option>
+                            <option value="telegram">تليغرام</option>
+                            <option value="spotify">سبوتيفاي</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-2">الحالة</label>
+                        <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            <option value="all">جميع الحالات</option>
+                            <option value="active">نشطة</option>
+                            <option value="inactive">معطلة</option>
+                            <option value="featured">مميزة</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-end space-x-2 space-x-reverse">
+                        <button class="btn-primary flex-1 py-3">
+                            <i class="fas fa-plus ml-2"></i>
+                            إضافة خدمة
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Table -->
+            <div class="glass-card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المنصة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">السعر</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحد الأدنى</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحد الأقصى</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">وقت التسليم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-instagram text-secondary text-xl ml-3"></i>
+                                        <div>
+                                            <p class="font-medium">متابعون إنستغرام</p>
+                                            <p class="text-sm text-gray-400">متابعون حقيقيون ونشطون</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-instagram text-secondary"></i>
+                                    <span class="ml-2">إنستغرام</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="2.99" step="0.01" class="w-20 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                    <span class="text-sm text-gray-400">$/1000</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="100" class="w-20 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="10000" class="w-24 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="text" value="24-72 ساعة" class="w-24 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-completed">نشطة</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" title="حفظ">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                        <button class="btn-warning text-xs px-3 py-1" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-danger text-xs px-3 py-1" title="تعطيل">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-tiktok text-secondary text-xl ml-3"></i>
+                                        <div>
+                                            <p class="font-medium">مشاهدات تيك توك</p>
+                                            <p class="text-sm text-gray-400">مشاهدات فيديو عالية الجودة</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-tiktok text-secondary"></i>
+                                    <span class="ml-2">تيك توك</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="1.99" step="0.01" class="w-20 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                    <span class="text-sm text-gray-400">$/1000</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="100" class="w-20 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="5000" class="w-24 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="text" value="12-48 ساعة" class="w-24 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-completed">نشطة</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" title="حفظ">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                        <button class="btn-warning text-xs px-3 py-1" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-danger text-xs px-3 py-1" title="تعطيل">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-youtube text-secondary text-xl ml-3"></i>
+                                        <div>
+                                            <p class="font-medium">مشتركون يوتيوب</p>
+                                            <p class="text-sm text-gray-400">مشتركون حقيقيون للقناة</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-youtube text-secondary"></i>
+                                    <span class="ml-2">يوتيوب</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="4.99" step="0.01" class="w-20 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                    <span class="text-sm text-gray-400">$/1000</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="50" class="w-20 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="2000" class="w-24 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="text" value="48-96 ساعة" class="w-24 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-completed">مميزة</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" title="حفظ">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                        <button class="btn-warning text-xs px-3 py-1" title="تعديل">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-danger text-xs px-3 py-1" title="تعطيل">
+                                            <i class="fas fa-pause"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-twitter text-secondary text-xl ml-3"></i>
+                                        <div>
+                                            <p class="font-medium">متابعون تويتر</p>
+                                            <p class="text-sm text-gray-400">متابعون نشطون للحساب</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-twitter text-secondary"></i>
+                                    <span class="ml-2">تويتر</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="3.49" step="0.01" class="w-20 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                    <span class="text-sm text-gray-400">$/1000</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="100" class="w-20 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="number" value="5000" class="w-24 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <input type="text" value="24-48 ساعة" class="w-24 bg-transparent border border-glass-border rounded px-2 py-1 text-center">
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-pending">معطلة</span>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" title="حفظ">
+                                            <i class="fas fa-save"></i>
+                                        </button>
+                                        <button class="btn-success text-xs px-3 py-1" title="تفعيل">
+                                            <i class="fas fa-play"></i>
+                                        </button>
+                                        <button class="btn-danger text-xs px-3 py-1" title="حذف">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bulk Actions -->
+            <div class="glass-card p-6 mt-8">
+                <h3 class="text-lg font-bold mb-4">الإجراءات المجمعة</h3>
+                <div class="flex flex-wrap gap-4">
+                    <button class="btn-primary flex items-center px-4 py-2">
+                        <i class="fas fa-save ml-2"></i>
+                        حفظ جميع التغييرات
+                    </button>
+                    <button class="btn-success flex items-center px-4 py-2">
+                        <i class="fas fa-play ml-2"></i>
+                        تفعيل الخدمات المحددة
+                    </button>
+                    <button class="btn-warning flex items-center px-4 py-2">
+                        <i class="fas fa-pause ml-2"></i>
+                        تعطيل الخدمات المحددة
+                    </button>
+                    <button class="btn-danger flex items-center px-4 py-2">
+                        <i class="fas fa-trash ml-2"></i>
+                        حذف الخدمات المحددة
+                    </button>
+                    <button class="btn-secondary flex items-center px-4 py-2">
+                        <i class="fas fa-star ml-2"></i>
+                        جعلها مميزة
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service Categories -->
+            <div class="glass-card p-8 mt-8">
+                <h3 class="text-xl font-bold mb-6">فئات الخدمات</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-glass-bg rounded-lg">
+                        <i class="fas fa-users text-2xl text-primary mb-2"></i>
+                        <h4 class="font-bold">متابعون</h4>
+                        <p class="text-sm text-gray-400">45 خدمة</p>
+                    </div>
+                    <div class="text-center p-4 bg-glass-bg rounded-lg">
+                        <i class="fas fa-eye text-2xl text-secondary mb-2"></i>
+                        <h4 class="font-bold">مشاهدات</h4>
+                        <p class="text-sm text-gray-400">32 خدمة</p>
+                    </div>
+                    <div class="text-center p-4 bg-glass-bg rounded-lg">
+                        <i class="fas fa-heart text-2xl text-accent mb-2"></i>
+                        <h4 class="font-bold">إعجابات</h4>
+                        <p class="text-sm text-gray-400">28 خدمة</p>
+                    </div>
+                    <div class="text-center p-4 bg-glass-bg rounded-lg">
+                        <i class="fas fa-comment text-2xl text-success mb-2"></i>
+                        <h4 class="font-bold">تعليقات</h4>
+                        <p class="text-sm text-gray-400">15 خدمة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع - SocialBoost</title>
+    <meta name="description" content="أكمل طلبك بأمان وادفع بطرق متعددة على SocialBoost">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold gradient-text font-orbitron">SocialBoost</a>
+            <div class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="index.html" class="hover:text-secondary transition-colors">الرئيسية</a>
+                <a href="services.html" class="hover:text-secondary transition-colors">الخدمات</a>
+                <a href="index.html#how-it-works" class="hover:text-secondary transition-colors">كيف تعمل</a>
+                <a href="index.html#testimonials" class="hover:text-secondary transition-colors">آراء العملاء</a>
+            </div>
+            <div class="flex space-x-4 space-x-reverse">
+                <a href="auth.html" class="btn-ghost">تسجيل الدخول</a>
+                <a href="auth.html" class="btn-primary">ابدأ الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-24 pb-16 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <!-- Step Indicator -->
+            <div class="mb-12">
+                <div class="flex items-center justify-center">
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">1</div>
+                        <span class="mr-2 text-primary font-medium">اختيار الخدمة</span>
+                    </div>
+                    <div class="w-16 h-1 bg-primary mx-4"></div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">2</div>
+                        <span class="mr-2 text-primary font-medium">الدفع</span>
+                    </div>
+                    <div class="w-16 h-1 bg-glass-border mx-4"></div>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-glass-border rounded-full flex items-center justify-center text-gray-400 font-bold">3</div>
+                        <span class="mr-2 text-gray-400">التأكيد</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Order Summary -->
+                <div>
+                    <div class="glass-card p-8 mb-8">
+                        <h2 class="text-2xl font-bold mb-6">ملخص الطلب</h2>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-center justify-between p-4 bg-glass-bg rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fab fa-instagram text-2xl text-secondary ml-4"></i>
+                                    <div>
+                                        <h4 class="font-bold">متابعون إنستغرام</h4>
+                                        <p class="text-sm text-gray-300">رابط: @username</p>
+                                    </div>
+                                </div>
+                                <div class="text-left">
+                                    <p class="font-bold">1000 متابع</p>
+                                    <p class="text-sm text-gray-300">$2.99</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-glass-border pt-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-gray-300">المجموع الفرعي:</span>
+                                <span class="font-bold">$2.99</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-gray-300">الضرائب:</span>
+                                <span class="font-bold">$0.00</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xl font-bold">
+                                <span>الإجمالي:</span>
+                                <span class="gradient-text">$2.99</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coupon Code -->
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-bold mb-4">كود الخصم</h3>
+                        <div class="flex gap-4">
+                            <input type="text" placeholder="أدخل كود الخصم" class="flex-1 bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                            <button class="btn-primary px-6">تطبيق</button>
+                        </div>
+                        <p class="text-sm text-gray-400 mt-2">ليس لديك كود خصم؟ <a href="#" class="text-secondary hover:underline">احصل على واحد</a></p>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div>
+                    <div class="glass-card p-8 mb-8">
+                        <h2 class="text-2xl font-bold mb-6">طريقة الدفع</h2>
+
+                        <div class="space-y-4 mb-8">
+                            <!-- Credit Card -->
+                            <label class="payment-method flex items-center p-4 bg-glass-bg rounded-lg cursor-pointer hover:bg-glass-border transition-colors">
+                                <input type="radio" name="payment" value="card" class="ml-4" checked>
+                                <i class="fas fa-credit-card text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">بطاقة ائتمانية</h4>
+                                    <p class="text-sm text-gray-300">Visa, MasterCard, American Express</p>
+                                </div>
+                            </label>
+
+                            <!-- PayPal -->
+                            <label class="payment-method flex items-center p-4 bg-glass-bg rounded-lg cursor-pointer hover:bg-glass-border transition-colors">
+                                <input type="radio" name="payment" value="paypal" class="ml-4">
+                                <i class="fab fa-paypal text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">PayPal</h4>
+                                    <p class="text-sm text-gray-300">الدفع الآمن عبر PayPal</p>
+                                </div>
+                            </label>
+
+                            <!-- Wallet -->
+                            <label class="payment-method flex items-center p-4 bg-glass-bg rounded-lg cursor-pointer hover:bg-glass-border transition-colors">
+                                <input type="radio" name="payment" value="wallet" class="ml-4">
+                                <i class="fas fa-wallet text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">رصيد المحفظة</h4>
+                                    <p class="text-sm text-gray-300">رصيدك الحالي: $15.50</p>
+                                </div>
+                            </label>
+
+                            <!-- USDT -->
+                            <label class="payment-method flex items-center p-4 bg-glass-bg rounded-lg cursor-pointer hover:bg-glass-border transition-colors">
+                                <input type="radio" name="payment" value="usdt" class="ml-4">
+                                <i class="fab fa-bitcoin text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">USDT (ترون)</h4>
+                                    <p class="text-sm text-gray-300">العملة الرقمية المستقرة</p>
+                                </div>
+                            </label>
+
+                            <!-- Bank Transfer -->
+                            <label class="payment-method flex items-center p-4 bg-glass-bg rounded-lg cursor-pointer hover:bg-glass-border transition-colors">
+                                <input type="radio" name="payment" value="bank" class="ml-4">
+                                <i class="fas fa-university text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">حوالة بنكية</h4>
+                                    <p class="text-sm text-gray-300">للطلبات الكبيرة</p>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Credit Card Form -->
+                        <div id="card-form" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رقم البطاقة</label>
+                                <input type="text" placeholder="1234 5678 9012 3456" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">تاريخ الانتهاء</label>
+                                    <input type="text" placeholder="MM/YY" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">CVV</label>
+                                    <input type="text" placeholder="123" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">اسم حامل البطاقة</label>
+                                <input type="text" placeholder="الاسم الكامل" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                            </div>
+                        </div>
+
+                        <!-- PayPal Form -->
+                        <div id="paypal-form" class="hidden">
+                            <p class="text-gray-300 mb-4">ستتم إعادة توجيهك إلى PayPal لإتمام الدفع بأمان.</p>
+                        </div>
+
+                        <!-- Wallet Form -->
+                        <div id="wallet-form" class="hidden">
+                            <p class="text-gray-300 mb-4">سيتم خصم المبلغ من رصيد محفظتك.</p>
+                            <p class="text-sm text-gray-400">الرصيد المتبقي بعد الدفع: $12.51</p>
+                        </div>
+
+                        <!-- USDT Form -->
+                        <div id="usdt-form" class="hidden space-y-4">
+                            <p class="text-gray-300 mb-4">أرسل المبلغ المطلوب إلى العنوان التالي:</p>
+                            <div class="glass-card p-4">
+                                <p class="text-sm font-mono break-all">T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWq</p>
+                            </div>
+                            <p class="text-sm text-gray-400">المبلغ: 2.99 USDT</p>
+                        </div>
+
+                        <!-- Bank Transfer Form -->
+                        <div id="bank-form" class="hidden">
+                            <p class="text-gray-300 mb-4">معلومات الحساب البنكي:</p>
+                            <div class="space-y-2 text-sm">
+                                <p><strong>اسم البنك:</strong> بنك الرياض</p>
+                                <p><strong>رقم الحساب:</strong> 1234567890</p>
+                                <p><strong>اسم المستفيد:</strong> شركة SocialBoost</p>
+                                <p><strong>IBAN:</strong> SA1234567890123456789012</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Security Badges -->
+                    <div class="glass-card p-6">
+                        <h3 class="text-lg font-bold mb-4">الأمان والحماية</h3>
+                        <div class="flex flex-wrap gap-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-shield-alt text-success text-xl ml-2"></i>
+                                <span class="text-sm">SSL مشفر</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-lock text-primary text-xl ml-2"></i>
+                                <span class="text-sm">دفع آمن</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-user-secret text-secondary text-xl ml-2"></i>
+                                <span class="text-sm">خصوصية مضمونة</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle text-accent text-xl ml-2"></i>
+                                <span class="text-sm">ضمان الاسترداد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Order Button -->
+            <div class="text-center mt-12">
+                <button class="btn-primary text-xl px-12 py-4">
+                    <i class="fas fa-check ml-2"></i>
+                    إتمام الطلب
+                </button>
+                <p class="text-sm text-gray-400 mt-4">بالضغط على "إتمام الطلب" أنت توافق على <a href="#" class="text-secondary hover:underline">الشروط والأحكام</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

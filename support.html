@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدعم الفني - SocialBoost</title>
+    <meta name="description" content="الدعم الفني والمساعدة لمستخدمي SocialBoost">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">SocialBoost</div>
+            </div>
+
+            <!-- User Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ.م
+                    </div>
+                    <div>
+                        <h4 class="font-bold">أحمد محمد</h4>
+                        <p class="text-sm text-gray-300">ahmed@example.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold gradient-text mb-1">$25.50</div>
+                    <p class="text-sm text-gray-300">الرصيد الحالي</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="orders.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-list ml-4"></i>
+                            الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="funds.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-wallet ml-4"></i>
+                            إضافة رصيد
+                        </a>
+                    </li>
+                    <li>
+                        <a href="settings.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cog ml-4"></i>
+                            الإعدادات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="support.html" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-headset ml-4"></i>
+                            الدعم الفني
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-80 min-h-screen">
+        <div class="p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">الدعم الفني</h1>
+                <p class="text-gray-300">كيف يمكننا مساعدتك اليوم؟</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Contact Methods -->
+                <div>
+                    <div class="glass-card p-8 mb-8">
+                        <h2 class="text-2xl font-bold mb-6">طرق التواصل</h2>
+
+                        <div class="space-y-6">
+                            <div class="flex items-center p-4 bg-glass-bg rounded-lg">
+                                <i class="fas fa-envelope text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">البريد الإلكتروني</h4>
+                                    <p class="text-sm text-gray-300">support@socialboost.com</p>
+                                    <p class="text-xs text-gray-400">رد خلال 24 ساعة</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-glass-bg rounded-lg">
+                                <i class="fab fa-telegram text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">تليغرام</h4>
+                                    <p class="text-sm text-gray-300">@SocialBoostSupport</p>
+                                    <p class="text-xs text-gray-400">دردشة فورية</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-glass-bg rounded-lg">
+                                <i class="fab fa-whatsapp text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">واتساب</h4>
+                                    <p class="text-sm text-gray-300">+966 50 123 4567</p>
+                                    <p class="text-xs text-gray-400">متاح 24/7</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center p-4 bg-glass-bg rounded-lg">
+                                <i class="fas fa-phone text-2xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">الهاتف</h4>
+                                    <p class="text-sm text-gray-300">9200-12345</p>
+                                    <p class="text-xs text-gray-400">السبت - الخميس، 9 ص - 6 م</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="glass-card p-8">
+                        <h2 class="text-2xl font-bold mb-6">إجراءات سريعة</h2>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <button class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                                <i class="fas fa-ticket-alt text-2xl text-primary mb-2"></i>
+                                <p class="font-bold text-sm">تذكرة دعم</p>
+                            </button>
+                            <button class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                                <i class="fas fa-search text-2xl text-secondary mb-2"></i>
+                                <p class="font-bold text-sm">البحث في الأسئلة</p>
+                            </button>
+                            <button class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                                <i class="fas fa-video text-2xl text-accent mb-2"></i>
+                                <p class="font-bold text-sm">جلسة فيديو</p>
+                            </button>
+                            <button class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                                <i class="fas fa-file-alt text-2xl text-success mb-2"></i>
+                                <p class="font-bold text-sm">دليل المستخدم</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Form -->
+                <div>
+                    <div class="glass-card p-8 mb-8">
+                        <h2 class="text-2xl font-bold mb-6">إرسال رسالة</h2>
+
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">موضوع الرسالة</label>
+                                <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                    <option value="">اختر الموضوع</option>
+                                    <option value="order">مشكلة في طلب</option>
+                                    <option value="payment">مشكلة في الدفع</option>
+                                    <option value="account">مشكلة في الحساب</option>
+                                    <option value="technical">مشكلة تقنية</option>
+                                    <option value="other">أخرى</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الأولوية</label>
+                                <div class="flex gap-4">
+                                    <label class="flex items-center">
+                                        <input type="radio" name="priority" value="low" class="ml-2">
+                                        <span class="text-sm">منخفضة</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="priority" value="normal" checked class="ml-2">
+                                        <span class="text-sm">عادية</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="priority" value="high" class="ml-2">
+                                        <span class="text-sm">عالية</span>
+                                    </label>
+                                    <label class="flex items-center">
+                                        <input type="radio" name="priority" value="urgent" class="ml-2">
+                                        <span class="text-sm">عاجلة</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رقم الطلب (اختياري)</label>
+                                <input type="text" placeholder="SB-2024-001" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رسالتك</label>
+                                <textarea rows="6" placeholder="اوصف مشكلتك بالتفصيل..." class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary resize-none"></textarea>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">إرفاق ملف (اختياري)</label>
+                                <input type="file" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white file:bg-primary file:text-white file:border-none file:px-4 file:py-2 file:rounded file:ml-4 file:ml-0 file:mr-4">
+                            </div>
+
+                            <button type="submit" class="btn-primary w-full py-3 text-lg">
+                                <i class="fas fa-paper-plane ml-2"></i>
+                                إرسال الرسالة
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div class="glass-card p-8">
+                        <h2 class="text-2xl font-bold mb-6">الأسئلة الشائعة</h2>
+
+                        <div class="space-y-4">
+                            <div class="faq-item">
+                                <button class="faq-toggle w-full text-right flex justify-between items-center p-4 bg-glass-bg rounded-lg hover:bg-glass-border transition-colors">
+                                    <span class="font-medium">كم يستغرق الرد على الرسائل؟</span>
+                                    <i class="fas fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div class="faq-content hidden p-4 text-gray-300">
+                                    نحن نسعى للرد على جميع الرسائل خلال 24 ساعة كحد أقصى. الرسائل العاجلة تحصل على أولوية أعلى.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-toggle w-full text-right flex justify-between items-center p-4 bg-glass-bg rounded-lg hover:bg-glass-border transition-colors">
+                                    <span class="font-medium">هل الدعم متاح 24/7؟</span>
+                                    <i class="fas fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div class="faq-content hidden p-4 text-gray-300">
+                                    الدردشة المباشرة عبر تليغرام متاحة 24/7. الدعم عبر الهاتف والبريد الإلكتروني متاح خلال ساعات العمل الرسمية.
+                                </div>
+                            </div>
+
+                            <div class="faq-item">
+                                <button class="faq-toggle w-full text-right flex justify-between items-center p-4 bg-glass-bg rounded-lg hover:bg-glass-border transition-colors">
+                                    <span class="font-medium">كيف يمكنني تتبع حالة طلبي؟</span>
+                                    <i class="fas fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div class="faq-content hidden p-4 text-gray-300">
+                                    يمكنك تتبع حالة طلبك من خلال صفحة "الطلبات" في حسابك، أو التواصل مع الدعم الفني.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-6">
+                            <a href="#" class="btn-ghost">عرض جميع الأسئلة الشائعة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - SocialBoost</title>
+    <meta name="description" content="لوحة تحكم SocialBoost - إدارة طلباتك ومتابعة الإحصائيات">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">SocialBoost</div>
+            </div>
+
+            <!-- User Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ.م
+                    </div>
+                    <div>
+                        <h4 class="font-bold">أحمد محمد</h4>
+                        <p class="text-sm text-gray-300">ahmed@example.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold gradient-text mb-1">$25.50</div>
+                    <p class="text-sm text-gray-300">الرصيد الحالي</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="orders.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-list ml-4"></i>
+                            الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="funds.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-wallet ml-4"></i>
+                            إضافة رصيد
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cog ml-4"></i>
+                            الإعدادات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-headset ml-4"></i>
+                            الدعم الفني
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-80 min-h-screen">
+        <div class="p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">مرحباً بك، أحمد</h1>
+                <p class="text-gray-300">إليك نظرة عامة على حسابك وطلباتك</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-wallet text-2xl text-secondary"></i>
+                        <span class="status-badge status-completed">نشط</span>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">$25.50</h3>
+                    <p class="text-gray-300">رصيد المحفظة</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-shopping-cart text-2xl text-primary"></i>
+                        <span class="status-badge status-completed">إجمالي</span>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">47</h3>
+                    <p class="text-gray-300">إجمالي الطلبات</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-clock text-2xl text-warning"></i>
+                        <span class="status-badge status-processing">قيد التنفيذ</span>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">3</h3>
+                    <p class="text-gray-300">طلبات قيد التنفيذ</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-check-circle text-2xl text-success"></i>
+                        <span class="status-badge status-completed">مكتملة</span>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">44</h3>
+                    <p class="text-gray-300">الطلبات المكتملة</p>
+                </div>
+            </div>
+
+            <!-- Chart Placeholder -->
+            <div class="glass-card p-8 mb-8">
+                <h2 class="text-2xl font-bold mb-6">إحصائيات الإنفاق الشهري</h2>
+                <div class="h-64 flex items-center justify-center bg-glass-bg rounded-lg">
+                    <div class="text-center">
+                        <i class="fas fa-chart-line text-6xl text-gray-400 mb-4"></i>
+                        <p class="text-gray-400">رسم بياني تفاعلي</p>
+                        <p class="text-sm text-gray-500">سيتم عرض إحصائيات الإنفاق هنا</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Recent Orders -->
+                <div class="glass-card p-6">
+                    <h2 class="text-xl font-bold mb-6">آخر الطلبات</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-glass-bg rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fab fa-instagram text-xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">متابعون إنستغرام</h4>
+                                    <p class="text-sm text-gray-300">1000 متابع • $2.99</p>
+                                </div>
+                            </div>
+                            <span class="status-badge status-completed">مكتمل</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-glass-bg rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fab fa-tiktok text-xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">مشاهدات تيك توك</h4>
+                                    <p class="text-sm text-gray-300">500 مشاهدة • $1.99</p>
+                                </div>
+                            </div>
+                            <span class="status-badge status-processing">قيد التنفيذ</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-glass-bg rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fab fa-youtube text-xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">مشتركون يوتيوب</h4>
+                                    <p class="text-sm text-gray-300">500 مشترك • $4.99</p>
+                                </div>
+                            </div>
+                            <span class="status-badge status-pending">قيد الانتظار</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-glass-bg rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fab fa-twitter text-xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">متابعون تويتر</h4>
+                                    <p class="text-sm text-gray-300">200 متابع • $3.49</p>
+                                </div>
+                            </div>
+                            <span class="status-badge status-completed">مكتمل</span>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 bg-glass-bg rounded-lg">
+                            <div class="flex items-center">
+                                <i class="fab fa-facebook text-xl text-secondary ml-4"></i>
+                                <div>
+                                    <h4 class="font-bold">إعجابات فيسبوك</h4>
+                                    <p class="text-sm text-gray-300">1000 إعجاب • $1.49</p>
+                                </div>
+                            </div>
+                            <span class="status-badge status-completed">مكتمل</span>
+                        </div>
+                    </div>
+                    <div class="text-center mt-6">
+                        <a href="orders.html" class="btn-primary">عرض جميع الطلبات</a>
+                    </div>
+                </div>
+
+                <!-- Notifications & Quick Actions -->
+                <div>
+                    <!-- Notifications -->
+                    <div class="glass-card p-6 mb-8">
+                        <h2 class="text-xl font-bold mb-6">الإشعارات</h2>
+                        <div class="space-y-4">
+                            <div class="flex items-start p-4 bg-glass-bg rounded-lg">
+                                <i class="fas fa-check-circle text-success text-xl ml-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold">تم تسليم طلبك بنجاح</h4>
+                                    <p class="text-sm text-gray-300">متابعون إنستغرام - 1000 متابع</p>
+                                    <p class="text-xs text-gray-400">منذ 2 ساعات</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start p-4 bg-glass-bg rounded-lg">
+                                <i class="fas fa-clock text-warning text-xl ml-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold">طلبك قيد التنفيذ</h4>
+                                    <p class="text-sm text-gray-300">مشاهدات تيك توك - 500 مشاهدة</p>
+                                    <p class="text-xs text-gray-400">منذ 5 ساعات</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start p-4 bg-glass-bg rounded-lg">
+                                <i class="fas fa-gift text-accent text-xl ml-4 mt-1"></i>
+                                <div>
+                                    <h4 class="font-bold">خصم 20% على طلبك القادم</h4>
+                                    <p class="text-sm text-gray-300">استخدم الكود: WELCOME20</p>
+                                    <p class="text-xs text-gray-400">منذ يوم واحد</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="glass-card p-6">
+                        <h2 class="text-xl font-bold mb-6">إجراءات سريعة</h2>
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="services.html" class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                                <i class="fas fa-plus text-2xl text-primary mb-2"></i>
+                                <p class="font-bold">طلب جديد</p>
+                            </a>
+                            <a href="funds.html" class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                                <i class="fas fa-wallet text-2xl text-secondary mb-2"></i>
+                                <p class="font-bold">إضافة رصيد</p>
+                            </a>
+                            <a href="orders.html" class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                                <i class="fas fa-list text-2xl text-accent mb-2"></i>
+                                <p class="font-bold">تتبع الطلبات</p>
+                            </a>
+                            <a href="#" class="glass-card p-4 text-center hover:scale-105 transition-transform cursor-pointer">
+                                <i class="fas fa-headset text-2xl text-success mb-2"></i>
+                                <p class="font-bold">الدعم الفني</p>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

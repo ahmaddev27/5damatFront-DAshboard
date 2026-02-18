@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إعدادات النظام - SocialBoost Admin</title>
+    <meta name="description" content="إعدادات النظام والتكوين العام">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Admin Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">Admin Panel</div>
+            </div>
+
+            <!-- Admin Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ
+                    </div>
+                    <div>
+                        <h4 class="font-bold">المدير العام</h4>
+                        <p class="text-sm text-gray-300">admin@socialboost.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-sm text-gray-300">آخر دخول: اليوم 10:30 ص</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="admin.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            لوحة المعلومات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-users.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-users ml-4"></i>
+                            إدارة المستخدمين
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-orders.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-shopping-cart ml-4"></i>
+                            إدارة الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-services.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cogs ml-4"></i>
+                            إدارة الخدمات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-finance.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-chart-line ml-4"></i>
+                            التقارير المالية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-support.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-headset ml-4"></i>
+                            تذاكر الدعم
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-settings.html" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-cog ml-4"></i>
+                            إعدادات النظام
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-80 min-h-screen">
+        <div class="p-4 md:p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-2xl md:text-3xl font-bold mb-2">إعدادات النظام</h1>
+                <p class="text-gray-300">تكوين إعدادات النظام والتطبيق</p>
+            </div>
+
+            <!-- Settings Tabs -->
+            <div class="glass-card p-6 mb-8">
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button class="settings-tab-btn active px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium" data-tab="general">
+                        <i class="fas fa-cog ml-2"></i>
+                        عام
+                    </button>
+                    <button class="settings-tab-btn px-4 py-2 rounded-lg bg-glass-bg hover:bg-glass-border text-sm font-medium transition-colors" data-tab="payment">
+                        <i class="fas fa-credit-card ml-2"></i>
+                        الدفع
+                    </button>
+                    <button class="settings-tab-btn px-4 py-2 rounded-lg bg-glass-bg hover:bg-glass-border text-sm font-medium transition-colors" data-tab="email">
+                        <i class="fas fa-envelope ml-2"></i>
+                        البريد الإلكتروني
+                    </button>
+                    <button class="settings-tab-btn px-4 py-2 rounded-lg bg-glass-bg hover:bg-glass-border text-sm font-medium transition-colors" data-tab="security">
+                        <i class="fas fa-shield-alt ml-2"></i>
+                        الأمان
+                    </button>
+                    <button class="settings-tab-btn px-4 py-2 rounded-lg bg-glass-bg hover:bg-glass-border text-sm font-medium transition-colors" data-tab="api">
+                        <i class="fas fa-code ml-2"></i>
+                        API
+                    </button>
+                    <button class="settings-tab-btn px-4 py-2 rounded-lg bg-glass-bg hover:bg-glass-border text-sm font-medium transition-colors" data-tab="maintenance">
+                        <i class="fas fa-tools ml-2"></i>
+                        الصيانة
+                    </button>
+                </div>
+
+                <!-- General Settings Tab -->
+                <div id="general-tab" class="settings-tab-content">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">اسم الموقع</label>
+                                <input type="text" value="SocialBoost" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">البريد الإلكتروني للدعم</label>
+                                <input type="email" value="support@socialboost.com" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">العملة الافتراضية</label>
+                                <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                    <option value="USD" selected>دولار أمريكي (USD)</option>
+                                    <option value="EUR">يورو (EUR)</option>
+                                    <option value="SAR">ريال سعودي (SAR)</option>
+                                    <option value="AED">درهم إماراتي (AED)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">اللغة الافتراضية</label>
+                                <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                                    <option value="ar" selected>العربية</option>
+                                    <option value="en">English</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" checked id="maintenance-mode" class="ml-3">
+                            <label for="maintenance-mode" class="text-sm">تفعيل وضع الصيانة</label>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full md:w-auto px-8 py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ التغييرات
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Payment Settings Tab -->
+                <div id="payment-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">PayPal</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm">تفعيل PayPal</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Client ID</label>
+                                    <input type="text" placeholder="Client ID" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Client Secret</label>
+                                    <input type="password" placeholder="Client Secret" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">Stripe</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm">تفعيل Stripe</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Publishable Key</label>
+                                    <input type="text" placeholder="Publishable Key" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Secret Key</label>
+                                    <input type="password" placeholder="Secret Key" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">USDT (ترون)</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm">تفعيل USDT</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Wallet Address</label>
+                                    <input type="text" placeholder="Wallet Address" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">API Key (اختياري)</label>
+                                    <input type="text" placeholder="API Key" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary w-full md:w-auto px-8 py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ إعدادات الدفع
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Email Settings Tab -->
+                <div id="email-tab" class="settings-tab-content hidden">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">خادم SMTP</label>
+                                <input type="text" value="smtp.gmail.com" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">منفذ SMTP</label>
+                                <input type="number" value="587" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">اسم المستخدم</label>
+                                <input type="email" value="noreply@socialboost.com" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium mb-2">كلمة المرور</label>
+                                <input type="password" value="••••••••" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" checked id="ssl-encryption" class="ml-3">
+                            <label for="ssl-encryption" class="text-sm">تفعيل التشفير SSL/TLS</label>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button type="button" class="btn-secondary flex-1">
+                                <i class="fas fa-envelope ml-2"></i>
+                                اختبار الاتصال
+                            </button>
+                            <button type="submit" class="btn-primary flex-1">
+                                <i class="fas fa-save ml-2"></i>
+                                حفظ الإعدادات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Security Settings Tab -->
+                <div id="security-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">المصادقة الثنائية</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm">إجبار المصادقة الثنائية للمدراء</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" checked class="sr-only peer">
+                                        <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm">إجبار المصادقة الثنائية للمستخدمين</span>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">قوة كلمة المرور</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">الطول الدنيا</label>
+                                        <select class="w-full bg-transparent border border-glass-border rounded px-3 py-2 text-sm">
+                                            <option value="6">6 أحرف</option>
+                                            <option value="8" selected>8 أحرف</option>
+                                            <option value="12">12 حرف</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" checked id="require-uppercase" class="ml-3">
+                                        <label for="require-uppercase" class="text-sm">أحرف كبيرة</label>
+                                    </div>
+                                    <div class="flex items-center">
+                                        <input type="checkbox" checked id="require-numbers" class="ml-3">
+                                        <label for="require-numbers" class="text-sm">أرقام</label>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="require-symbols" class="ml-3">
+                                    <label for="require-symbols" class="text-sm">رموز خاصة</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">جلسات المستخدمين</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">انتهاء الجلسة التلقائي</label>
+                                    <select class="w-full md:w-auto bg-transparent border border-glass-border rounded px-4 py-2">
+                                        <option value="30">30 دقيقة</option>
+                                        <option value="60" selected>ساعة واحدة</option>
+                                        <option value="480">8 ساعات</option>
+                                        <option value="0">لا تنتهي</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="remember-device" class="ml-3">
+                                    <label for="remember-device" class="text-sm">تذكر الأجهزة الموثوقة</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="btn-warning flex-1">
+                                <i class="fas fa-shield-alt ml-2"></i>
+                                تشديد الأمان
+                            </button>
+                            <button class="btn-primary flex-1">
+                                <i class="fas fa-save ml-2"></i>
+                                حفظ الإعدادات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Settings Tab -->
+                <div id="api-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">مفاتيح API</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">مفتاح API العام</label>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input type="text" value="sk_live_1234567890abcdef" readonly class="flex-1 bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white text-sm font-mono">
+                                        <button class="btn-secondary px-4 py-2 whitespace-nowrap">
+                                            <i class="fas fa-copy ml-1"></i>
+                                            نسخ
+                                        </button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">مفتاح API السري</label>
+                                    <div class="flex flex-col sm:flex-row gap-2">
+                                        <input type="password" value="sk_secret_abcdef1234567890" readonly class="flex-1 bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white text-sm font-mono">
+                                        <button class="btn-secondary px-4 py-2 whitespace-nowrap">
+                                            <i class="fas fa-eye ml-1"></i>
+                                            إظهار
+                                        </button>
+                                    </div>
+                                </div>
+                                <button class="btn-warning w-full md:w-auto px-6 py-2">
+                                    <i class="fas fa-refresh ml-1"></i>
+                                    إعادة إنشاء المفاتيح
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">حدود API</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في الساعة</label>
+                                    <input type="number" value="1000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في اليوم</label>
+                                    <input type="number" value="10000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">Webhook</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">عنوان Webhook</label>
+                                    <input type="url" placeholder="https://yourapp.com/webhook" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-orders" class="ml-3">
+                                    <label for="webhook-orders" class="text-sm">إشعارات الطلبات</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-payments" class="ml-3">
+                                    <label for="webhook-payments" class="text-sm">إشعارات الدفع</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium">تفعيل API</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <button class="btn-primary w-full md:w-auto px-8 py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ إعدادات API
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Maintenance Settings Tab -->
+                <div id="maintenance-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">النسخ الاحتياطي</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        إنشاء نسخة احتياطية
+                                    </button>
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-upload ml-2"></i>
+                                        استعادة من نسخة احتياطية
+                                    </button>
+                                </div>
+                                <div class="text-sm text-gray-400">
+                                    آخر نسخة احتياطية: 2024-01-15 02:00 ص
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">مسح البيانات</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-warning py-3">
+                                        <i class="fas fa-trash ml-2"></i>
+                                        مسح السجلات القديمة
+                                    </button>
+                                    <button class="btn-danger py-3">
+                                        <i class="fas fa-exclamation-triangle ml-2"></i>
+                                        مسح جميع البيانات
+                                    </button>
+                                </div>
+                                <div class="text-sm text-red-400 bg-red-900/20 p-3 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle ml-2"></i>
+                                    تحذير: هذه العمليات لا يمكن التراجع عنها
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">تحديثات النظام</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">الإصدار الحالي: v2.1.0</span>
+                                    <span class="status-badge status-completed">محدث</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-search ml-2"></i>
+                                        البحث عن تحديثات
+                                    </button>
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تثبيت التحديثات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">أدوات النظام</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-broom ml-2"></i>
+                                    تنظيف ذاكرة التخزين المؤقت
+                                </button>
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-chart-line ml-2"></i>
+                                    تحسين قاعدة البيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>                                <button class="btn-warning w-full md:w-auto px-6 py-2">
+                                    <i class="fas fa-refresh ml-1"></i>
+                                    إعادة إنشاء المفاتيح
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">حدود API</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في الساعة</label>
+                                    <input type="number" value="1000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في اليوم</label>
+                                    <input type="number" value="10000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">Webhook</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">عنوان Webhook</label>
+                                    <input type="url" placeholder="https://yourapp.com/webhook" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-orders" class="ml-3">
+                                    <label for="webhook-orders" class="text-sm">إشعارات الطلبات</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-payments" class="ml-3">
+                                    <label for="webhook-payments" class="text-sm">إشعارات الدفع</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium">تفعيل API</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <button class="btn-primary w-full md:w-auto px-8 py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ إعدادات API
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Maintenance Settings Tab -->
+                <div id="maintenance-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">النسخ الاحتياطي</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        إنشاء نسخة احتياطية
+                                    </button>
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-upload ml-2"></i>
+                                        استعادة من نسخة احتياطية
+                                    </button>
+                                </div>
+                                <div class="text-sm text-gray-400">
+                                    آخر نسخة احتياطية: 2024-01-15 02:00 ص
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">مسح البيانات</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-warning py-3">
+                                        <i class="fas fa-trash ml-2"></i>
+                                        مسح السجلات القديمة
+                                    </button>
+                                    <button class="btn-danger py-3">
+                                        <i class="fas fa-exclamation-triangle ml-2"></i>
+                                        مسح جميع البيانات
+                                    </button>
+                                </div>
+                                <div class="text-sm text-red-400 bg-red-900/20 p-3 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle ml-2"></i>
+                                    تحذير: هذه العمليات لا يمكن التراجع عنها
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">تحديثات النظام</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">الإصدار الحالي: v2.1.0</span>
+                                    <span class="status-badge status-completed">محدث</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-search ml-2"></i>
+                                        البحث عن تحديثات
+                                    </button>
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تثبيت التحديثات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">أدوات النظام</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-broom ml-2"></i>
+                                    تنظيف ذاكرة التخزين المؤقت
+                                </button>
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-chart-line ml-2"></i>
+                                    تحسين قاعدة البيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="glass-card w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <!-- Modal Header -->
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 id="settings-modal-title" class="text-2xl font-bold">تطبيق الإعدادات</h2>
+                        <button id="close-settings-modal" class="btn-ghost p-2">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Settings Confirmation Form -->
+                    <form id="settings-confirm-form" class="space-y-6">
+                        <div class="bg-warning/10 border border-warning/20 rounded-lg p-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-exclamation-triangle text-warning text-xl mt-1 ml-3"></i>
+                                <div>
+                                    <h3 class="font-bold text-warning mb-2">تحذير مهم</h3>
+                                    <p class="text-sm text-gray-300">
+                                        التغييرات التي أجريتها على الإعدادات ستؤثر على النظام بالكامل.
+                                        يرجى التأكد من صحة البيانات قبل التطبيق.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold">ملخص التغييرات</h3>
+                            <div id="changes-summary" class="space-y-2 text-sm">
+                                <!-- Changes will be populated by JavaScript -->
+                                <p class="text-gray-400">جاري تحليل التغييرات...</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="backup-before-apply" name="backupBeforeApply" checked class="ml-3">
+                            <label for="backup-before-apply" class="text-sm">إنشاء نسخة احتياطية قبل التطبيق</label>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="notify-admins" name="notifyAdmins" checked class="ml-3">
+                            <label for="notify-admins" class="text-sm">إشعار جميع المدراء بالتغييرات</label>
+                        </div>
+
+                        <!-- Modal Actions -->
+                        <div class="flex justify-end space-x-4 space-x-reverse pt-6 border-t border-glass-border">
+                            <button type="button" id="cancel-settings-btn" class="btn-ghost px-6 py-3">
+                                إلغاء
+                            </button>
+                            <button type="button" id="test-settings-btn" class="btn-secondary px-6 py-3">
+                                <i class="fas fa-flask ml-2"></i>
+                                اختبار الإعدادات
+                            </button>
+                            <button type="submit" class="btn-primary px-6 py-3">
+                                <i class="fas fa-check ml-2"></i>
+                                تطبيق الإعدادات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Settings Modal functionality
+        const settingsModal = document.getElementById('settings-modal');
+        const settingsModalTitle = document.getElementById('settings-modal-title');
+        const settingsConfirmForm = document.getElementById('settings-confirm-form');
+        const closeSettingsModal = document.getElementById('close-settings-modal');
+        const cancelSettingsBtn = document.getElementById('cancel-settings-btn');
+        const testSettingsBtn = document.getElementById('test-settings-btn');
+        const changesSummary = document.getElementById('changes-summary');
+
+        // Open modal for settings confirmation
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.textContent.includes('حفظ') || btn.textContent.includes('تطبيق')) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    settingsModalTitle.textContent = 'تطبيق الإعدادات';
+
+                    // Generate changes summary
+                    changesSummary.innerHTML = `
+                        <div class="flex justify-between">
+                            <span>اسم الموقع:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات البريد الإلكتروني:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات الأمان:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات API:</span>
+                            <span class="text-warning">تحتاج إعادة تشغيل</span>
+                        </div>
+                    `;
+
+                    settingsConfirmForm.reset();
+                    settingsModal.classList.remove('hidden');
+                });
+            }
+        });
+
+        // Close modal functions
+        function closeSettingsModalFunc() {
+            settingsModal.classList.add('hidden');
+            settingsConfirmForm.reset();
+        }
+
+        closeSettingsModal.addEventListener('click', closeSettingsModalFunc);
+        cancelSettingsBtn.addEventListener('click', closeSettingsModalFunc);
+
+        // Close modal when clicking outside
+        settingsModal.addEventListener('click', function(e) {
+            if (e.target === settingsModal) {
+                closeSettingsModalFunc();
+            }
+        });
+
+        // Test settings button
+        testSettingsBtn.addEventListener('click', function() {
+            alert('جاري اختبار الإعدادات...\n✓ اتصال قاعدة البيانات\n✓ إعدادات البريد الإلكتروني\n✓ إعدادات API\n✓ إعدادات الأمان\n\nجميع الاختبارات نجحت!');
+        });
+
+        // Form submission
+        settingsConfirmForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Here you would handle settings application
+            // For demo purposes, we'll just show a success message
+            alert('تم تطبيق الإعدادات بنجاح! قد يتطلب الأمر إعادة تشغيل النظام لبعض التغييرات.');
+            closeSettingsModalFunc();
+        });
+    </script>
+</body>
+</html>
+                                <button class="btn-warning w-full md:w-auto px-6 py-2">
+                                    <i class="fas fa-refresh ml-1"></i>
+                                    إعادة إنشاء المفاتيح
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">حدود API</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في الساعة</label>
+                                    <input type="number" value="1000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في اليوم</label>
+                                    <input type="number" value="10000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">Webhook</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">عنوان Webhook</label>
+                                    <input type="url" placeholder="https://yourapp.com/webhook" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-orders" class="ml-3">
+                                    <label for="webhook-orders" class="text-sm">إشعارات الطلبات</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-payments" class="ml-3">
+                                    <label for="webhook-payments" class="text-sm">إشعارات الدفع</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium">تفعيل API</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <button class="btn-primary w-full md:w-auto px-8 py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ إعدادات API
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Maintenance Settings Tab -->
+                <div id="maintenance-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">النسخ الاحتياطي</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        إنشاء نسخة احتياطية
+                                    </button>
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-upload ml-2"></i>
+                                        استعادة من نسخة احتياطية
+                                    </button>
+                                </div>
+                                <div class="text-sm text-gray-400">
+                                    آخر نسخة احتياطية: 2024-01-15 02:00 ص
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">مسح البيانات</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-warning py-3">
+                                        <i class="fas fa-trash ml-2"></i>
+                                        مسح السجلات القديمة
+                                    </button>
+                                    <button class="btn-danger py-3">
+                                        <i class="fas fa-exclamation-triangle ml-2"></i>
+                                        مسح جميع البيانات
+                                    </button>
+                                </div>
+                                <div class="text-sm text-red-400 bg-red-900/20 p-3 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle ml-2"></i>
+                                    تحذير: هذه العمليات لا يمكن التراجع عنها
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">تحديثات النظام</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">الإصدار الحالي: v2.1.0</span>
+                                    <span class="status-badge status-completed">محدث</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-search ml-2"></i>
+                                        البحث عن تحديثات
+                                    </button>
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تثبيت التحديثات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">أدوات النظام</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-broom ml-2"></i>
+                                    تنظيف ذاكرة التخزين المؤقت
+                                </button>
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-chart-line ml-2"></i>
+                                    تحسين قاعدة البيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>                                <button class="btn-warning w-full md:w-auto px-6 py-2">
+                                    <i class="fas fa-refresh ml-1"></i>
+                                    إعادة إنشاء المفاتيح
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">حدود API</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في الساعة</label>
+                                    <input type="number" value="1000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في اليوم</label>
+                                    <input type="number" value="10000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">Webhook</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">عنوان Webhook</label>
+                                    <input type="url" placeholder="https://yourapp.com/webhook" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-orders" class="ml-3">
+                                    <label for="webhook-orders" class="text-sm">إشعارات الطلبات</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-payments" class="ml-3">
+                                    <label for="webhook-payments" class="text-sm">إشعارات الدفع</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium">تفعيل API</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <button class="btn-primary w-full md:w-auto px-8 py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ إعدادات API
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Maintenance Settings Tab -->
+                <div id="maintenance-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">النسخ الاحتياطي</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        إنشاء نسخة احتياطية
+                                    </button>
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-upload ml-2"></i>
+                                        استعادة من نسخة احتياطية
+                                    </button>
+                                </div>
+                                <div class="text-sm text-gray-400">
+                                    آخر نسخة احتياطية: 2024-01-15 02:00 ص
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">مسح البيانات</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-warning py-3">
+                                        <i class="fas fa-trash ml-2"></i>
+                                        مسح السجلات القديمة
+                                    </button>
+                                    <button class="btn-danger py-3">
+                                        <i class="fas fa-exclamation-triangle ml-2"></i>
+                                        مسح جميع البيانات
+                                    </button>
+                                </div>
+                                <div class="text-sm text-red-400 bg-red-900/20 p-3 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle ml-2"></i>
+                                    تحذير: هذه العمليات لا يمكن التراجع عنها
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">تحديثات النظام</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">الإصدار الحالي: v2.1.0</span>
+                                    <span class="status-badge status-completed">محدث</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-search ml-2"></i>
+                                        البحث عن تحديثات
+                                    </button>
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تثبيت التحديثات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">أدوات النظام</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-broom ml-2"></i>
+                                    تنظيف ذاكرة التخزين المؤقت
+                                </button>
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-chart-line ml-2"></i>
+                                    تحسين قاعدة البيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="glass-card w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <!-- Modal Header -->
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 id="settings-modal-title" class="text-2xl font-bold">تطبيق الإعدادات</h2>
+                        <button id="close-settings-modal" class="btn-ghost p-2">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Settings Confirmation Form -->
+                    <form id="settings-confirm-form" class="space-y-6">
+                        <div class="bg-warning/10 border border-warning/20 rounded-lg p-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-exclamation-triangle text-warning text-xl mt-1 ml-3"></i>
+                                <div>
+                                    <h3 class="font-bold text-warning mb-2">تحذير مهم</h3>
+                                    <p class="text-sm text-gray-300">
+                                        التغييرات التي أجريتها على الإعدادات ستؤثر على النظام بالكامل.
+                                        يرجى التأكد من صحة البيانات قبل التطبيق.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold">ملخص التغييرات</h3>
+                            <div id="changes-summary" class="space-y-2 text-sm">
+                                <!-- Changes will be populated by JavaScript -->
+                                <p class="text-gray-400">جاري تحليل التغييرات...</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="backup-before-apply" name="backupBeforeApply" checked class="ml-3">
+                            <label for="backup-before-apply" class="text-sm">إنشاء نسخة احتياطية قبل التطبيق</label>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="notify-admins" name="notifyAdmins" checked class="ml-3">
+                            <label for="notify-admins" class="text-sm">إشعار جميع المدراء بالتغييرات</label>
+                        </div>
+
+                        <!-- Modal Actions -->
+                        <div class="flex justify-end space-x-4 space-x-reverse pt-6 border-t border-glass-border">
+                            <button type="button" id="cancel-settings-btn" class="btn-ghost px-6 py-3">
+                                إلغاء
+                            </button>
+                            <button type="button" id="test-settings-btn" class="btn-secondary px-6 py-3">
+                                <i class="fas fa-flask ml-2"></i>
+                                اختبار الإعدادات
+                            </button>
+                            <button type="submit" class="btn-primary px-6 py-3">
+                                <i class="fas fa-check ml-2"></i>
+                                تطبيق الإعدادات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Settings Modal functionality
+        const settingsModal = document.getElementById('settings-modal');
+        const settingsModalTitle = document.getElementById('settings-modal-title');
+        const settingsConfirmForm = document.getElementById('settings-confirm-form');
+        const closeSettingsModal = document.getElementById('close-settings-modal');
+        const cancelSettingsBtn = document.getElementById('cancel-settings-btn');
+        const testSettingsBtn = document.getElementById('test-settings-btn');
+        const changesSummary = document.getElementById('changes-summary');
+
+        // Open modal for settings confirmation
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.textContent.includes('حفظ') || btn.textContent.includes('تطبيق')) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    settingsModalTitle.textContent = 'تطبيق الإعدادات';
+
+                    // Generate changes summary
+                    changesSummary.innerHTML = `
+                        <div class="flex justify-between">
+                            <span>اسم الموقع:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات البريد الإلكتروني:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات الأمان:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات API:</span>
+                            <span class="text-warning">تحتاج إعادة تشغيل</span>
+                        </div>
+                    `;
+
+                    settingsConfirmForm.reset();
+                    settingsModal.classList.remove('hidden');
+                });
+            }
+        });
+
+        // Close modal functions
+        function closeSettingsModalFunc() {
+            settingsModal.classList.add('hidden');
+            settingsConfirmForm.reset();
+        }
+
+        closeSettingsModal.addEventListener('click', closeSettingsModalFunc);
+        cancelSettingsBtn.addEventListener('click', closeSettingsModalFunc);
+
+        // Close modal when clicking outside
+        settingsModal.addEventListener('click', function(e) {
+            if (e.target === settingsModal) {
+                closeSettingsModalFunc();
+            }
+        });
+
+        // Test settings button
+        testSettingsBtn.addEventListener('click', function() {
+            alert('جاري اختبار الإعدادات...\n✓ اتصال قاعدة البيانات\n✓ إعدادات البريد الإلكتروني\n✓ إعدادات API\n✓ إعدادات الأمان\n\nجميع الاختبارات نجحت!');
+        });
+
+        // Form submission
+        settingsConfirmForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Here you would handle settings application
+            // For demo purposes, we'll just show a success message
+            alert('تم تطبيق الإعدادات بنجاح! قد يتطلب الأمر إعادة تشغيل النظام لبعض التغييرات.');
+            closeSettingsModalFunc();
+        });
+    </script>
+</body>
+</html>
+
+                                    <i class="fas fa-refresh ml-1"></i>
+                                    إعادة إنشاء المفاتيح
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">حدود API</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في الساعة</label>
+                                    <input type="number" value="1000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في اليوم</label>
+                                    <input type="number" value="10000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">Webhook</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">عنوان Webhook</label>
+                                    <input type="url" placeholder="https://yourapp.com/webhook" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-orders" class="ml-3">
+                                    <label for="webhook-orders" class="text-sm">إشعارات الطلبات</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-payments" class="ml-3">
+                                    <label for="webhook-payments" class="text-sm">إشعارات الدفع</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium">تفعيل API</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <button class="btn-primary w-full md:w-auto px-8 py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ إعدادات API
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Maintenance Settings Tab -->
+                <div id="maintenance-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">النسخ الاحتياطي</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        إنشاء نسخة احتياطية
+                                    </button>
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-upload ml-2"></i>
+                                        استعادة من نسخة احتياطية
+                                    </button>
+                                </div>
+                                <div class="text-sm text-gray-400">
+                                    آخر نسخة احتياطية: 2024-01-15 02:00 ص
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">مسح البيانات</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-warning py-3">
+                                        <i class="fas fa-trash ml-2"></i>
+                                        مسح السجلات القديمة
+                                    </button>
+                                    <button class="btn-danger py-3">
+                                        <i class="fas fa-exclamation-triangle ml-2"></i>
+                                        مسح جميع البيانات
+                                    </button>
+                                </div>
+                                <div class="text-sm text-red-400 bg-red-900/20 p-3 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle ml-2"></i>
+                                    تحذير: هذه العمليات لا يمكن التراجع عنها
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">تحديثات النظام</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">الإصدار الحالي: v2.1.0</span>
+                                    <span class="status-badge status-completed">محدث</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-search ml-2"></i>
+                                        البحث عن تحديثات
+                                    </button>
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تثبيت التحديثات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">أدوات النظام</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-broom ml-2"></i>
+                                    تنظيف ذاكرة التخزين المؤقت
+                                </button>
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-chart-line ml-2"></i>
+                                    تحسين قاعدة البيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>                                <button class="btn-warning w-full md:w-auto px-6 py-2">
+                                    <i class="fas fa-refresh ml-1"></i>
+                                    إعادة إنشاء المفاتيح
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">حدود API</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في الساعة</label>
+                                    <input type="number" value="1000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">الحد الأقصى للطلبات في اليوم</label>
+                                    <input type="number" value="10000" class="w-full bg-transparent border border-glass-border rounded px-4 py-2 text-center">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">Webhook</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">عنوان Webhook</label>
+                                    <input type="url" placeholder="https://yourapp.com/webhook" class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-2 text-white placeholder-gray-400 text-sm">
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-orders" class="ml-3">
+                                    <label for="webhook-orders" class="text-sm">إشعارات الطلبات</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" checked id="webhook-payments" class="ml-3">
+                                    <label for="webhook-payments" class="text-sm">إشعارات الدفع</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium">تفعيل API</span>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" checked class="sr-only peer">
+                                <div class="w-11 h-6 bg-glass-border peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+
+                        <button class="btn-primary w-full md:w-auto px-8 py-3">
+                            <i class="fas fa-save ml-2"></i>
+                            حفظ إعدادات API
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Maintenance Settings Tab -->
+                <div id="maintenance-tab" class="settings-tab-content hidden">
+                    <div class="space-y-8">
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">النسخ الاحتياطي</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        إنشاء نسخة احتياطية
+                                    </button>
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-upload ml-2"></i>
+                                        استعادة من نسخة احتياطية
+                                    </button>
+                                </div>
+                                <div class="text-sm text-gray-400">
+                                    آخر نسخة احتياطية: 2024-01-15 02:00 ص
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">مسح البيانات</h3>
+                            <div class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-warning py-3">
+                                        <i class="fas fa-trash ml-2"></i>
+                                        مسح السجلات القديمة
+                                    </button>
+                                    <button class="btn-danger py-3">
+                                        <i class="fas fa-exclamation-triangle ml-2"></i>
+                                        مسح جميع البيانات
+                                    </button>
+                                </div>
+                                <div class="text-sm text-red-400 bg-red-900/20 p-3 rounded-lg">
+                                    <i class="fas fa-exclamation-triangle ml-2"></i>
+                                    تحذير: هذه العمليات لا يمكن التراجع عنها
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">تحديثات النظام</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-sm">الإصدار الحالي: v2.1.0</span>
+                                    <span class="status-badge status-completed">محدث</span>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <button class="btn-secondary py-3">
+                                        <i class="fas fa-search ml-2"></i>
+                                        البحث عن تحديثات
+                                    </button>
+                                    <button class="btn-primary py-3">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تثبيت التحديثات
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-6">
+                            <h3 class="text-lg font-bold mb-4">أدوات النظام</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-broom ml-2"></i>
+                                    تنظيف ذاكرة التخزين المؤقت
+                                </button>
+                                <button class="btn-secondary py-3">
+                                    <i class="fas fa-chart-line ml-2"></i>
+                                    تحسين قاعدة البيانات
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="glass-card w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                    <!-- Modal Header -->
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 id="settings-modal-title" class="text-2xl font-bold">تطبيق الإعدادات</h2>
+                        <button id="close-settings-modal" class="btn-ghost p-2">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Settings Confirmation Form -->
+                    <form id="settings-confirm-form" class="space-y-6">
+                        <div class="bg-warning/10 border border-warning/20 rounded-lg p-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-exclamation-triangle text-warning text-xl mt-1 ml-3"></i>
+                                <div>
+                                    <h3 class="font-bold text-warning mb-2">تحذير مهم</h3>
+                                    <p class="text-sm text-gray-300">
+                                        التغييرات التي أجريتها على الإعدادات ستؤثر على النظام بالكامل.
+                                        يرجى التأكد من صحة البيانات قبل التطبيق.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold">ملخص التغييرات</h3>
+                            <div id="changes-summary" class="space-y-2 text-sm">
+                                <!-- Changes will be populated by JavaScript -->
+                                <p class="text-gray-400">جاري تحليل التغييرات...</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="backup-before-apply" name="backupBeforeApply" checked class="ml-3">
+                            <label for="backup-before-apply" class="text-sm">إنشاء نسخة احتياطية قبل التطبيق</label>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="notify-admins" name="notifyAdmins" checked class="ml-3">
+                            <label for="notify-admins" class="text-sm">إشعار جميع المدراء بالتغييرات</label>
+                        </div>
+
+                        <!-- Modal Actions -->
+                        <div class="flex justify-end space-x-4 space-x-reverse pt-6 border-t border-glass-border">
+                            <button type="button" id="cancel-settings-btn" class="btn-ghost px-6 py-3">
+                                إلغاء
+                            </button>
+                            <button type="button" id="test-settings-btn" class="btn-secondary px-6 py-3">
+                                <i class="fas fa-flask ml-2"></i>
+                                اختبار الإعدادات
+                            </button>
+                            <button type="submit" class="btn-primary px-6 py-3">
+                                <i class="fas fa-check ml-2"></i>
+                                تطبيق الإعدادات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Settings Modal functionality
+        const settingsModal = document.getElementById('settings-modal');
+        const settingsModalTitle = document.getElementById('settings-modal-title');
+        const settingsConfirmForm = document.getElementById('settings-confirm-form');
+        const closeSettingsModal = document.getElementById('close-settings-modal');
+        const cancelSettingsBtn = document.getElementById('cancel-settings-btn');
+        const testSettingsBtn = document.getElementById('test-settings-btn');
+        const changesSummary = document.getElementById('changes-summary');
+
+        // Open modal for settings confirmation
+        document.querySelectorAll('button').forEach(btn => {
+            if (btn.textContent.includes('حفظ') || btn.textContent.includes('تطبيق')) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    settingsModalTitle.textContent = 'تطبيق الإعدادات';
+
+                    // Generate changes summary
+                    changesSummary.innerHTML = `
+                        <div class="flex justify-between">
+                            <span>اسم الموقع:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات البريد الإلكتروني:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات الأمان:</span>
+                            <span class="text-success">تم التغيير</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>إعدادات API:</span>
+                            <span class="text-warning">تحتاج إعادة تشغيل</span>
+                        </div>
+                    `;
+
+                    settingsConfirmForm.reset();
+                    settingsModal.classList.remove('hidden');
+                });
+            }
+        });
+
+        // Close modal functions
+        function closeSettingsModalFunc() {
+            settingsModal.classList.add('hidden');
+            settingsConfirmForm.reset();
+        }
+
+        closeSettingsModal.addEventListener('click', closeSettingsModalFunc);
+        cancelSettingsBtn.addEventListener('click', closeSettingsModalFunc);
+
+        // Close modal when clicking outside
+        settingsModal.addEventListener('click', function(e) {
+            if (e.target === settingsModal) {
+                closeSettingsModalFunc();
+            }
+        });
+
+        // Test settings button
+        testSettingsBtn.addEventListener('click', function() {
+            alert('جاري اختبار الإعدادات...\n✓ اتصال قاعدة البيانات\n✓ إعدادات البريد الإلكتروني\n✓ إعدادات API\n✓ إعدادات الأمان\n\nجميع الاختبارات نجحت!');
+        });
+
+        // Form submission
+        settingsConfirmForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Here you would handle settings application
+            // For demo purposes, we'll just show a success message
+            alert('تم تطبيق الإعدادات بنجاح! قد يتطلب الأمر إعادة تشغيل النظام لبعض التغييرات.');
+            closeSettingsModalFunc();
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,2019 @@
+ <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المدير - SocialBoost</title>
+    <meta name="description" content="لوحة تحكم المدير لإدارة SocialBoost">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Admin Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50 lg:block hidden">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">Admin Panel</div>
+            </div>
+
+            <!-- Admin Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ
+                    </div>
+                    <div>
+                        <h4 class="font-bold">المدير العام</h4>
+                        <p class="text-sm text-gray-300">admin@socialboost.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-sm text-gray-300">آخر دخول: اليوم 10:30 ص</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#dashboard" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            لوحة المعلومات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#users" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-users ml-4"></i>
+                            إدارة المستخدمين
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#orders" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-shopping-cart ml-4"></i>
+                            إدارة الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#services" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cogs ml-4"></i>
+                            إدارة الخدمات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#finance" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-chart-line ml-4"></i>
+                            التقارير المالية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#support" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-headset ml-4"></i>
+                            تذاكر الدعم
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cog ml-4"></i>
+                            إعدادات النظام
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <div class="lg:hidden fixed top-4 right-4 z-50">
+        <button id="mobile-menu-btn" class="btn-primary p-3">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="mobile-sidebar" class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-40 transform translate-x-full lg:hidden">
+        <div class="flex flex-col h-full">
+            <!-- Close Button -->
+            <div class="flex justify-end mb-4">
+                <button id="close-mobile-sidebar" class="btn-ghost p-2">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">Admin Panel</div>
+            </div>
+
+            <!-- Admin Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ
+                    </div>
+                    <div>
+                        <h4 class="font-bold">المدير العام</h4>
+                        <p class="text-sm text-gray-300">admin@socialboost.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-sm text-gray-300">آخر دخول: اليوم 10:30 ص</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#dashboard" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            لوحة المعلومات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#users" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-users ml-4"></i>
+                            إدارة المستخدمين
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#orders" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-shopping-cart ml-4"></i>
+                            إدارة الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#services" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cogs ml-4"></i>
+                            إدارة الخدمات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#finance" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-chart-line ml-4"></i>
+                            التقارير المالية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#support" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-headset ml-4"></i>
+                            تذاكر الدعم
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cog ml-4"></i>
+                            إعدادات النظام
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="lg:mr-80 min-h-screen">
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="p-8">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">لوحة تحكم المدير</h1>
+                <p class="text-gray-300">نظرة عامة على أداء المنصة</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-users text-2xl text-secondary"></i>
+                        <span class="status-badge status-completed">نشط</span>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">50,247</h3>
+                    <p class="text-gray-300">إجمالي المستخدمين</p>
+                    <p class="text-sm text-success mt-2">+12% من الشهر الماضي</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-shopping-cart text-2xl text-primary"></i>
+                        <span class="status-badge status-completed">مكتمل</span>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">125,430</h3>
+                    <p class="text-gray-300">إجمالي الطلبات</p>
+                    <p class="text-sm text-success mt-2">+8% من الشهر الماضي</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-dollar-sign text-2xl text-accent"></i>
+                        <span class="status-badge status-completed">ربح</span>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">$245,680</h3>
+                    <p class="text-gray-300">إجمالي الإيرادات</p>
+                    <p class="text-sm text-success mt-2">+15% من الشهر الماضي</p>
+                </div>
+
+                <div class="glass-card p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <i class="fas fa-ticket-alt text-2xl text-warning"></i>
+                        <span class="status-badge status-pending">معلق</span>
+                    </div>
+                    <h3 class="text-2xl font-bold gradient-text mb-1">23</h3>
+                    <p class="text-gray-300">تذاكر الدعم المفتوحة</p>
+                    <p class="text-sm text-error mt-2">-5 من الأمس</p>
+                </div>
+            </div>
+
+            <!-- Charts and Analytics -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Revenue Chart -->
+                <div class="glass-card p-8">
+                    <h2 class="text-2xl font-bold mb-6">الإيرادات الشهرية</h2>
+                    <div class="h-64 flex items-center justify-center bg-glass-bg rounded-lg">
+                        <div class="text-center">
+                            <i class="fas fa-chart-line text-6xl text-gray-400 mb-4"></i>
+                            <p class="text-gray-400">رسم بياني تفاعلي</p>
+                            <p class="text-sm text-gray-500">عرض الإيرادات والمبيعات</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Platform Performance -->
+                <div class="glass-card p-8">
+                    <h2 class="text-2xl font-bold mb-6">أداء المنصات</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fab fa-instagram text-pink-500 ml-3"></i>
+                                <span>إنستغرام</span>
+                            </div>
+                            <div class="text-left">
+                                <span class="font-bold">45%</span>
+                                <div class="w-24 bg-glass-border rounded-full h-2 mt-1">
+                                    <div class="bg-pink-500 h-2 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fab fa-tiktok text-black ml-3"></i>
+                                <span>تيك توك</span>
+                            </div>
+                            <div class="text-left">
+                                <span class="font-bold">30%</span>
+                                <div class="w-24 bg-glass-border rounded-full h-2 mt-1">
+                                    <div class="bg-black h-2 rounded-full" style="width: 30%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fab fa-youtube text-red-500 ml-3"></i>
+                                <span>يوتيوب</span>
+                            </div>
+                            <div class="text-left">
+                                <span class="font-bold">15%</span>
+                                <div class="w-24 bg-glass-border rounded-full h-2 mt-1">
+                                    <div class="bg-red-500 h-2 rounded-full" style="width: 15%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <i class="fab fa-twitter text-blue-400 ml-3"></i>
+                                <span>تويتر</span>
+                            </div>
+                            <div class="text-left">
+                                <span class="font-bold">10%</span>
+                                <div class="w-24 bg-glass-border rounded-full h-2 mt-1">
+                                    <div class="bg-blue-400 h-2 rounded-full" style="width: 10%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">النشاط الأخير</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 bg-glass-bg rounded-lg">
+                        <div class="w-10 h-10 bg-success rounded-full flex items-center justify-center ml-4">
+                            <i class="fas fa-user-plus text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold">مستخدم جديد مسجل</p>
+                            <p class="text-sm text-gray-300">أحمد محمد - ahmed@example.com</p>
+                        </div>
+                        <span class="text-sm text-gray-400">منذ 5 دقائق</span>
+                    </div>
+
+                    <div class="flex items-center p-4 bg-glass-bg rounded-lg">
+                        <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center ml-4">
+                            <i class="fas fa-shopping-cart text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold">طلب جديد</p>
+                            <p class="text-sm text-gray-300">متابعون إنستغرام - 1000 متابع - $2.99</p>
+                        </div>
+                        <span class="text-sm text-gray-400">منذ 12 دقيقة</span>
+                    </div>
+
+                    <div class="flex items-center p-4 bg-glass-bg rounded-lg">
+                        <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center ml-4">
+                            <i class="fas fa-dollar-sign text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold">دفعة جديدة</p>
+                            <p class="text-sm text-gray-300">PayPal - $49.99 - تم التحويل بنجاح</p>
+                        </div>
+                        <span class="text-sm text-gray-400">منذ 1 ساعة</span>
+                    </div>
+
+                    <div class="flex items-center p-4 bg-glass-bg rounded-lg">
+                        <div class="w-10 h-10 bg-warning rounded-full flex items-center justify-center ml-4">
+                            <i class="fas fa-exclamation-triangle text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-bold">تذكرة دعم جديدة</p>
+                            <p class="text-sm text-gray-300">مشكلة في طلب #SB-2024-001</p>
+                        </div>
+                        <span class="text-sm text-gray-400">منذ 2 ساعات</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Management Section (Hidden by default) -->
+        <div id="users-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة المستخدمين</h1>
+                <p class="text-gray-300">إدارة حسابات المستخدمين والصلاحيات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">قائمة المستخدمين</h2>
+                    <button class="btn-primary">إضافة مستخدم جديد</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الاسم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">البريد الإلكتروني</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الرصيد</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">تاريخ التسجيل</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+                
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+                
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+                
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+                
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+the        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+                
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+                
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileSidebar = document.getElementById('mobile-sidebar');
+        const closeMobileSidebar = document.getElementById('close-mobile-sidebar');
+
+        if (mobileMenuBtn && mobileSidebar) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileSidebar.classList.remove('translate-x-full');
+            });
+
+            closeMobileSidebar.addEventListener('click', function() {
+                mobileSidebar.classList.add('translate-x-full');
+            });
+
+            // Close sidebar when clicking outside
+            mobileSidebar.addEventListener('click', function(e) {
+                if (e.target === mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        }
+
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+
+                // Close mobile sidebar after navigation
+                if (mobileSidebar) {
+                    mobileSidebar.classList.add('translate-x-full');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">ahmed@example.com</td>
+                                <td class="px-6 py-4">$25.50</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">نشط</span></td>
+                                <td class="px-6 py-4">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">تعديل</button>
+                                        <button class="btn-danger text-xs px-3 py-1">حظر</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- More user rows would go here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Management Section (Hidden by default) -->
+        <div id="orders-section" class="p-8 hidden">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">إدارة الطلبات</h1>
+                <p class="text-gray-300">مراقبة وإدارة جميع الطلبات</p>
+            </div>
+
+            <div class="glass-card p-8">
+                <h2 class="text-2xl font-bold mb-6">الطلبات الأخيرة</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المستخدم</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">أحمد محمد</td>
+                                <td class="px-6 py-4">متابعون إنستغرام</td>
+                                <td class="px-6 py-4"><span class="status-badge status-completed">مكتمل</span></td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1">عرض</button>
+                                        <button class="btn-warning text-xs px-3 py-1">تعديل</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Admin panel navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('bg-primary', 'text-white'));
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.add('hover:bg-glass-bg'));
+                
+                // Add active class to clicked link
+                this.classList.add('bg-primary', 'text-white');
+                this.classList.remove('hover:bg-glass-bg');
+                
+                // Hide all sections
+                document.querySelectorAll('[id$="-section"]').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                // Show selected section
+                const targetSection = this.getAttribute('href').substring(1) + '-section';
+                const section = document.getElementById(targetSection);
+                if (section) {
+                    section.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+

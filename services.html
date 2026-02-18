@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الخدمات - SocialBoost</title>
+    <meta name="description" content="استكشف جميع خدمات SocialBoost لتعزيز حضورك الرقمي على وسائل التواصل الاجتماعي">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold gradient-text font-orbitron">SocialBoost</a>
+            <div class="hidden md:flex space-x-8 space-x-reverse">
+                <a href="index.html" class="hover:text-secondary transition-colors">الرئيسية</a>
+                <a href="services.html" class="hover:text-secondary transition-colors text-secondary">الخدمات</a>
+                <a href="index.html#how-it-works" class="hover:text-secondary transition-colors">كيف تعمل</a>
+                <a href="index.html#testimonials" class="hover:text-secondary transition-colors">آراء العملاء</a>
+            </div>
+            <div class="flex space-x-4 space-x-reverse">
+                <a href="auth.html" class="btn-ghost">تسجيل الدخول</a>
+                <a href="auth.html" class="btn-primary">ابدأ الآن</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="pt-24 pb-16 px-4">
+        <div class="container mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 gradient-text">جميع الخدمات</h1>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">اختر من بين مجموعة شاملة من الخدمات لتعزيز حضورك على جميع منصات التواصل الاجتماعي</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="glass-card p-6 mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1">
+                        <input type="text" placeholder="البحث عن خدمة..." class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-secondary">
+                    </div>
+                    <button class="btn-primary px-8 py-3">
+                        <i class="fas fa-search ml-2"></i>
+                        بحث
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="glass-card p-6 sticky top-24">
+                        <h3 class="text-xl font-bold mb-6">إحصائيات سريعة</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">إجمالي الخدمات:</span>
+                                <span class="font-bold gradient-text">120+</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">المنصات المدعومة:</span>
+                                <span class="font-bold gradient-text">8</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">عملاء راضون:</span>
+                                <span class="font-bold gradient-text">50K+</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">متوسط وقت التسليم:</span>
+                                <span class="font-bold gradient-text">24 ساعة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="lg:w-3/4">
+                    <!-- Platform Filters -->
+                    <div class="glass-card p-6 mb-8">
+                        <h3 class="text-lg font-bold mb-4">فلترة حسب المنصة</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="platform-filter btn-ghost active" data-platform="all">الكل</button>
+                            <button class="platform-filter btn-ghost" data-platform="tiktok">
+                                <i class="fab fa-tiktok ml-2"></i>
+                                TikTok
+                            </button>
+                            <button class="platform-filter btn-ghost" data-platform="instagram">
+                                <i class="fab fa-instagram ml-2"></i>
+                                Instagram
+                            </button>
+                            <button class="platform-filter btn-ghost" data-platform="twitter">
+                                <i class="fab fa-twitter ml-2"></i>
+                                Twitter
+                            </button>
+                            <button class="platform-filter btn-ghost" data-platform="youtube">
+                                <i class="fab fa-youtube ml-2"></i>
+                                YouTube
+                            </button>
+                            <button class="platform-filter btn-ghost" data-platform="facebook">
+                                <i class="fab fa-facebook ml-2"></i>
+                                Facebook
+                            </button>
+                            <button class="platform-filter btn-ghost" data-platform="snapchat">
+                                <i class="fab fa-snapchat ml-2"></i>
+                                Snapchat
+                            </button>
+                            <button class="platform-filter btn-ghost" data-platform="telegram">
+                                <i class="fab fa-telegram ml-2"></i>
+                                Telegram
+                            </button>
+                            <button class="platform-filter btn-ghost" data-platform="spotify">
+                                <i class="fab fa-spotify ml-2"></i>
+                                Spotify
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Service Type Filters -->
+                    <div class="glass-card p-6 mb-8">
+                        <h3 class="text-lg font-bold mb-4">نوع الخدمة</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="service-type-filter btn-ghost active" data-type="all">الكل</button>
+                            <button class="service-type-filter btn-ghost" data-type="followers">متابعون</button>
+                            <button class="service-type-filter btn-ghost" data-type="views">مشاهدات</button>
+                            <button class="service-type-filter btn-ghost" data-type="likes">إعجابات</button>
+                            <button class="service-type-filter btn-ghost" data-type="comments">تعليقات</button>
+                            <button class="service-type-filter btn-ghost" data-type="shares">مشاركات</button>
+                        </div>
+                    </div>
+
+                    <!-- Services Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-8" id="services-grid">
+                        <!-- Instagram Followers -->
+                        <div class="service-card glass-card p-6" data-platform="instagram" data-type="followers">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fab fa-instagram text-3xl text-secondary"></i>
+                                <span class="status-badge status-completed">الأكثر طلباً</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">متابعون إنستغرام</h3>
+                            <p class="text-gray-300 mb-4">متابعون حقيقيون ونشطون لتعزيز حسابك على إنستغرام</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold gradient-text">$2.99 <small class="text-sm">/1000</small></span>
+                                <a href="service-detail.html" class="btn-primary">اطلب الآن</a>
+                            </div>
+                        </div>
+
+                        <!-- TikTok Views -->
+                        <div class="service-card glass-card p-6" data-platform="tiktok" data-type="views">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fab fa-tiktok text-3xl text-secondary"></i>
+                                <span class="status-badge status-completed">مضمون</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">مشاهدات تيك توك</h3>
+                            <p class="text-gray-300 mb-4">مشاهدات فيديو عالية الجودة وآمنة لفيديوهاتك</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold gradient-text">$1.99 <small class="text-sm">/1000</small></span>
+                                <a href="service-detail.html" class="btn-primary">اطلب الآن</a>
+                            </div>
+                        </div>
+
+                        <!-- YouTube Subscribers -->
+                        <div class="service-card glass-card p-6" data-platform="youtube" data-type="followers">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fab fa-youtube text-3xl text-secondary"></i>
+                                <span class="status-badge status-completed">جديد</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">مشتركون يوتيوب</h3>
+                            <p class="text-gray-300 mb-4">مشتركون حقيقيون لقناتك على يوتيوب</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold gradient-text">$4.99 <small class="text-sm">/1000</small></span>
+                                <a href="service-detail.html" class="btn-primary">اطلب الآن</a>
+                            </div>
+                        </div>
+
+                        <!-- Twitter Followers -->
+                        <div class="service-card glass-card p-6" data-platform="twitter" data-type="followers">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fab fa-twitter text-3xl text-secondary"></i>
+                                <span class="status-badge status-completed">شائع</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">متابعون تويتر</h3>
+                            <p class="text-gray-300 mb-4">متابعون نشطون لتعزيز حسابك على تويتر</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold gradient-text">$3.49 <small class="text-sm">/1000</small></span>
+                                <a href="service-detail.html" class="btn-primary">اطلب الآن</a>
+                            </div>
+                        </div>
+
+                        <!-- Facebook Likes -->
+                        <div class="service-card glass-card p-6" data-platform="facebook" data-type="likes">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fab fa-facebook text-3xl text-secondary"></i>
+                                <span class="status-badge status-completed">موصى به</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">إعجابات فيسبوك</h3>
+                            <p class="text-gray-300 mb-4">إعجابات صفحة حقيقية لتعزيز تفاعلك</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold gradient-text">$1.49 <small class="text-sm">/1000</small></span>
+                                <a href="service-detail.html" class="btn-primary">اطلب الآن</a>
+                            </div>
+                        </div>
+
+                        <!-- Snapchat Views -->
+                        <div class="service-card glass-card p-6" data-platform="snapchat" data-type="views">
+                            <div class="flex items-center justify-between mb-4">
+                                <i class="fab fa-snapchat text-3xl text-secondary"></i>
+                                <span class="status-badge status-completed">جديد</span>
+                            </div>
+                            <h3 class="text-xl font-bold mb-2">مشاهدات سناب شات</h3>
+                            <p class="text-gray-300 mb-4">مشاهدات ستوري عالية الجودة وآمنة</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold gradient-text">$2.49 <small class="text-sm">/1000</small></span>
+                                <a href="service-detail.html" class="btn-primary">اطلب الآن</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="flex justify-center">
+                        <div class="glass-card p-4">
+                            <div class="flex space-x-2 space-x-reverse">
+                                <button class="btn-ghost px-4 py-2 disabled:opacity-50" disabled>
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                                <button class="btn-primary px-4 py-2">1</button>
+                                <button class="btn-ghost px-4 py-2">2</button>
+                                <button class="btn-ghost px-4 py-2">3</button>
+                                <span class="px-4 py-2 text-gray-400">...</span>
+                                <button class="btn-ghost px-4 py-2">10</button>
+                                <button class="btn-ghost px-4 py-2">
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

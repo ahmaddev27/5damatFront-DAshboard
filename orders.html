@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الطلبات - SocialBoost</title>
+    <meta name="description" content="تتبع وإدارة جميع طلباتك على SocialBoost">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',
+                        secondary: '#06B6D4',
+                        accent: '#F59E0B',
+                        background: '#050510',
+                        glass: 'rgba(255,255,255,0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen">
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar fixed right-0 top-0 h-full w-80 p-6 z-50">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-2xl font-bold gradient-text font-orbitron">SocialBoost</div>
+            </div>
+
+            <!-- User Info -->
+            <div class="glass-card p-4 mb-8">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white font-bold ml-4">
+                        أ.م
+                    </div>
+                    <div>
+                        <h4 class="font-bold">أحمد محمد</h4>
+                        <p class="text-sm text-gray-300">ahmed@example.com</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold gradient-text mb-1">$25.50</div>
+                    <p class="text-sm text-gray-300">الرصيد الحالي</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="dashboard.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-tachometer-alt ml-4"></i>
+                            الرئيسية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="orders.html" class="nav-link flex items-center p-4 rounded-lg bg-primary text-white">
+                            <i class="fas fa-list ml-4"></i>
+                            الطلبات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="funds.html" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-wallet ml-4"></i>
+                            إضافة رصيد
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-cog ml-4"></i>
+                            الإعدادات
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link flex items-center p-4 rounded-lg hover:bg-glass-bg transition-colors">
+                            <i class="fas fa-headset ml-4"></i>
+                            الدعم الفني
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Logout -->
+            <div class="mt-auto">
+                <button class="w-full btn-danger flex items-center justify-center p-4">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="mr-80 min-h-screen">
+        <div class="p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold mb-2">الطلبات</h1>
+                <p class="text-gray-300">تتبع وإدارة جميع طلباتك</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="glass-card p-6 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Status Filter -->
+                    <div>
+                        <label class="block text-sm font-medium mb-3">فلترة حسب الحالة</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="status-filter btn-ghost active" data-status="all">الكل</button>
+                            <button class="status-filter btn-ghost" data-status="pending">
+                                <i class="fas fa-clock ml-1"></i>
+                                قيد الانتظار
+                            </button>
+                            <button class="status-filter btn-ghost" data-status="processing">
+                                <i class="fas fa-cog ml-1"></i>
+                                قيد التنفيذ
+                            </button>
+                            <button class="status-filter btn-ghost" data-status="completed">
+                                <i class="fas fa-check ml-1"></i>
+                                مكتمل
+                            </button>
+                            <button class="status-filter btn-ghost" data-status="cancelled">
+                                <i class="fas fa-times ml-1"></i>
+                                ملغي
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Date Filter -->
+                    <div>
+                        <label class="block text-sm font-medium mb-3">فلترة حسب التاريخ</label>
+                        <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            <option value="all">جميع التواريخ</option>
+                            <option value="today">اليوم</option>
+                            <option value="week">هذا الأسبوع</option>
+                            <option value="month">هذا الشهر</option>
+                            <option value="3months">آخر 3 أشهر</option>
+                        </select>
+                    </div>
+
+                    <!-- Platform Filter -->
+                    <div>
+                        <label class="block text-sm font-medium mb-3">فلترة حسب المنصة</label>
+                        <select class="w-full bg-transparent border border-glass-border rounded-lg px-4 py-3 text-white focus:outline-none focus:border-secondary">
+                            <option value="all">جميع المنصات</option>
+                            <option value="instagram">إنستغرام</option>
+                            <option value="tiktok">تيك توك</option>
+                            <option value="twitter">تويتر</option>
+                            <option value="youtube">يوتيوب</option>
+                            <option value="facebook">فيسبوك</option>
+                            <option value="snapchat">سناب شات</option>
+                            <option value="telegram">تليغرام</option>
+                            <option value="spotify">سبوتيفاي</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Table -->
+            <div class="glass-card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-glass-bg">
+                            <tr>
+                                <th class="px-6 py-4 text-right text-sm font-medium">رقم الطلب</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الخدمة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">المنصة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الكمية</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">السعر</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الحالة</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">التاريخ</th>
+                                <th class="px-6 py-4 text-right text-sm font-medium">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-glass-border">
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-001</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-instagram text-secondary ml-3"></i>
+                                        متابعون إنستغرام
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-instagram text-secondary"></i>
+                                </td>
+                                <td class="px-6 py-4">1000</td>
+                                <td class="px-6 py-4">$2.99</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-completed">مكتمل</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm">2024-01-15</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" onclick="window.location.href='order-detail.html'">
+                                            <i class="fas fa-eye ml-1"></i>
+                                            عرض
+                                        </button>
+                                        <button class="btn-ghost text-xs px-3 py-1">
+                                            <i class="fas fa-redo ml-1"></i>
+                                            إعادة
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-002</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-tiktok text-secondary ml-3"></i>
+                                        مشاهدات تيك توك
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-tiktok text-secondary"></i>
+                                </td>
+                                <td class="px-6 py-4">500</td>
+                                <td class="px-6 py-4">$1.99</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-processing">قيد التنفيذ</span>
+                                    <div class="mt-2">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 65%"></div>
+                                        </div>
+                                        <p class="text-xs text-gray-400 mt-1">65% مكتمل</p>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-sm">2024-01-14</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" onclick="window.location.href='order-detail.html'">
+                                            <i class="fas fa-eye ml-1"></i>
+                                            عرض
+                                        </button>
+                                        <button class="btn-ghost text-xs px-3 py-1">
+                                            <i class="fas fa-times ml-1"></i>
+                                            إلغاء
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-003</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-youtube text-secondary ml-3"></i>
+                                        مشتركون يوتيوب
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-youtube text-secondary"></i>
+                                </td>
+                                <td class="px-6 py-4">500</td>
+                                <td class="px-6 py-4">$4.99</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-pending">قيد الانتظار</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm">2024-01-13</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" onclick="window.location.href='order-detail.html'">
+                                            <i class="fas fa-eye ml-1"></i>
+                                            عرض
+                                        </button>
+                                        <button class="btn-ghost text-xs px-3 py-1">
+                                            <i class="fas fa-times ml-1"></i>
+                                            إلغاء
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-004</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-twitter text-secondary ml-3"></i>
+                                        متابعون تويتر
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-twitter text-secondary"></i>
+                                </td>
+                                <td class="px-6 py-4">200</td>
+                                <td class="px-6 py-4">$3.49</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-completed">مكتمل</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm">2024-01-12</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" onclick="window.location.href='order-detail.html'">
+                                            <i class="fas fa-eye ml-1"></i>
+                                            عرض
+                                        </button>
+                                        <button class="btn-ghost text-xs px-3 py-1">
+                                            <i class="fas fa-redo ml-1"></i>
+                                            إعادة
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-005</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-facebook text-secondary ml-3"></i>
+                                        إعجابات فيسبوك
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-facebook text-secondary"></i>
+                                </td>
+                                <td class="px-6 py-4">1000</td>
+                                <td class="px-6 py-4">$1.49</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-completed">مكتمل</span>
+                                </td>
+                                <td class="px-6 py-4 text-sm">2024-01-11</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" onclick="window.location.href='order-detail.html'">
+                                            <i class="fas fa-eye ml-1"></i>
+                                            عرض
+                                        </button>
+                                        <button class="btn-ghost text-xs px-3 py-1">
+                                            <i class="fas fa-redo ml-1"></i>
+                                            إعادة
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr class="hover:bg-glass-bg transition-colors">
+                                <td class="px-6 py-4 text-sm font-medium">#SB-2024-006</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+                                        <i class="fab fa-snapchat text-secondary ml-3"></i>
+                                        مشاهدات سناب شات
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4">
+                                    <i class="fab fa-snapchat text-secondary"></i>
+                                </td>
+                                <td class="px-6 py-4">300</td>
+                                <td class="px-6 py-4">$2.49</td>
+                                <td class="px-6 py-4">
+                                    <span class="status-badge status-partial">منجز جزئياً</span>
+                                    <div class="mt-2">
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 80%"></div>
+                                        </div>
+                                        <p class="text-xs text-gray-400 mt-1">240/300 مكتمل</p>
+                                    </div>
+                                </td>
+                                <td class="px-6 py-4 text-sm">2024-01-10</td>
+                                <td class="px-6 py-4">
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button class="btn-primary text-xs px-3 py-1" onclick="window.location.href='order-detail.html'">
+                                            <i class="fas fa-eye ml-1"></i>
+                                            عرض
+                                        </button>
+                                        <button class="btn-ghost text-xs px-3 py-1">
+                                            <i class="fas fa-exclamation-triangle ml-1"></i>
+                                            شكوى
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center mt-8">
+                <div class="glass-card p-4">
+                    <div class="flex space-x-2 space-x-reverse">
+                        <button class="btn-ghost px-4 py-2 disabled:opacity-50" disabled>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="btn-primary px-4 py-2">1</button>
+                        <button class="btn-ghost px-4 py-2">2</button>
+                        <button class="btn-ghost px-4 py-2">3</button>
+                        <span class="px-4 py-2 text-gray-400">...</span>
+                        <button class="btn-ghost px-4 py-2">12</button>
+                        <button class="btn-ghost px-4 py-2">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
